@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wanda.epc.mapper.tenement.EnergyStatisticalMapper">
+
+	    <select id="monthStatistical" resultType="java.lang.Double" parameterType="java.lang.String">
+			SELECT
+				SUM( DATA )
+					FROM ${tableName}
+				WHERE
+					energyid = 111
+	  	</select>
+
+		<select id="weekStatistical" resultType="java.lang.Double" parameterType="java.lang.String">
+			SELECT
+				SUM( DATA )
+					FROM ${tableName}
+				WHERE
+					energyid = 111
+				    AND timefrom >=  DATE_SUB(CURDATE(),INTERVAL WEEKDAY(CURDATE()) DAY);
+	  	</select>
+
+	    <select id="dayStatistical" resultType="com.wanda.epc.entity.vo.TwentyFourPowerVo" parameterType="java.lang.String">
+			SELECT
+				SUM(DATA) AS powerValue,
+	-- 			subdate(timeFrom,1) AS timeFrom
+				timeFrom AS timeFrom
+				FROM ${tableName}
+			WHERE
+				energyid = 111
+				GROUP BY timefrom
+			    ORDER BY timefrom
+	  	</select>
+
+		<select id="lastDayStatistical" resultType="com.wanda.epc.entity.vo.TwentyFourPowerVo" parameterType="java.lang.String">
+			SELECT
+				SUM(DATA) AS powerValue,
+				timeFrom AS timeFrom
+				FROM (
+				(select * from  ${lastMonthTableName})
+				UNION
+				(select * from  ${tableName})
+				)AS result
+			WHERE
+				energyid = 111
+				AND timeFrom > date_format(current_date()-7,'%Y-%m-%d')
+				GROUP BY timefrom
+			    ORDER BY timefrom
+	  	</select>
+
+<!--    <select id="monthStatistical" resultType="java.lang.Double" parameterType="java.lang.String">-->
+<!--		SELECT-->
+<!--			SUM( DATA )-->
+<!--				FROM ${tableName}-->
+<!--			WHERE-->
+<!--				energyid = 1-->
+<!--				AND sign != 1-->
+<!--			    AND sign != 115-->
+<!--  	</select>-->
+
+<!--	<select id="weekStatistical" resultType="java.lang.Double" parameterType="java.lang.String">-->
+<!--		SELECT-->
+<!--			SUM( DATA )-->
+<!--				FROM ${tableName}-->
+<!--			WHERE-->
+<!--				energyid = 1-->
+<!--				AND sign != 1-->
+<!--			    AND sign != 115-->
+<!--			    AND timefrom >=  DATE_SUB(CURDATE(),INTERVAL WEEKDAY(CURDATE()) DAY);-->
+<!--  	</select>-->
+
+<!--    <select id="dayStatistical" resultType="com.side.collect.vo.TwentyFourPowerVo" parameterType="java.lang.String">-->
+<!--		SELECT-->
+<!--			SUM(DATA) AS powerValue,-->
+<!--&#45;&#45; 			subdate(timeFrom,1) AS timeFrom-->
+<!--			timeFrom AS timeFrom-->
+<!--			FROM ${tableName}-->
+<!--		WHERE-->
+<!--			energyid = 1-->
+<!--			AND sign != 1-->
+<!--			AND sign != 115-->
+<!--			GROUP BY timefrom-->
+<!--		    ORDER BY timefrom-->
+<!--  	</select>-->
+
+<!--	<select id="lastDayStatistical" resultType="com.side.collect.vo.TwentyFourPowerVo" parameterType="java.lang.String">-->
+<!--		SELECT-->
+<!--			SUM(DATA) AS powerValue,-->
+<!--			timeFrom AS timeFrom-->
+<!--			FROM (-->
+<!--			(select * from  ${lastMonthTableName})-->
+<!--			UNION-->
+<!--			(select * from  ${tableName})-->
+<!--			)AS result-->
+<!--		WHERE-->
+<!--			energyid = 1-->
+<!--			AND sign != 1-->
+<!--			AND sign != 115-->
+<!--			AND timeFrom > date_format(current_date()-7,'%Y-%m-%d')-->
+<!--			GROUP BY timefrom-->
+<!--		    ORDER BY timefrom-->
+<!--  	</select>-->
+
+</mapper>

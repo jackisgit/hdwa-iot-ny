@@ -24,7 +24,7 @@ import java.util.Properties;
  **/
 @Configuration
 @EnableTransactionManagement
-@MapperScan(basePackages = "com.side.collect.mapper.original", sqlSessionTemplateRef = "originalSqlSessionTemplate")
+@MapperScan(basePackages = "com.wanda.epc.mapper.original", sqlSessionTemplateRef = "originalSqlSessionTemplate")
 public class OriginalDataSourceConfig {
 
 

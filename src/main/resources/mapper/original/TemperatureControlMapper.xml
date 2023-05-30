@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wanda.epc.mapper.original.TemperatureControlMapper">
+
+    <select id="getData" resultType="java.lang.Double" parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
+        SELECT
+        ROUND(AVG(data),2)
+        FROM
+        ${dto.tableName}
+        WHERE
+        funcid = #{dto.funcId}
+        AND receivetime>= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' )
+        AND sign IN
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            ${item}
+        </foreach>
+        ORDER BY
+        receivetime DESC
+    </select>
+
+
+    <select id="getTemperatureData" resultType="com.wanda.epc.entity.vo.SignDataVo"
+            parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
+        SELECT sign                as dataSign,
+               ROUND(AVG(data), 2) as data
+        FROM ${dto.tableName}
+        WHERE funcid = #{dto.funcId}
+          AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
+        GROUP BY sign
+    </select>
+
+    <select id="getHourlyTemperature" resultType="com.wanda.epc.entity.vo.HourlyTemperatureVo"
+            parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
+        SELECT ROUND(AVG(`data`),2) as signData,DATE_FORMAT(
+        concat( date( receivetime ), ' ', HOUR ( receivetime ), ':', floor( MINUTE ( receivetime ) / 10 ) * 10 ),
+        '%Y-%m-%d %H:%i'
+        ) AS time FROM ${dto.tableName} WHERE funcid = #{dto.funcId} AND receivetime>=
+        DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' ) AND sign IN
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            ${item}
+        </foreach>
+        GROUP BY time
+
+    </select>
+</mapper>

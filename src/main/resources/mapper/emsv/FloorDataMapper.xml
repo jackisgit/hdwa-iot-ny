@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wanda.epc.mapper.emsv.FloorDataMapper">
+
+    <select id="queryFloorData" resultType="com.wanda.epc.entity.FloorData" parameterType="java.lang.String">
+		select
+		id,
+        data_type as dataType,
+        data_group as dataGroup,
+        data_group_name as dataGroupName,
+        parent_id as parentId,
+        is_query as isQuery,
+        data_sign as dataSign,
+        data_name as dataName,
+        data_show_name as dataShowName,
+        data_function_unit as dataFunctionUnit,
+        data_function_unit_name as dataFunctionUnitName,
+        data_order as  dataOrder
+		from dq_setting_3202060001 where data_group_name =#{dataGroupName} and parent_id=#{parentId}
+  	</select>
+
+
+</mapper>

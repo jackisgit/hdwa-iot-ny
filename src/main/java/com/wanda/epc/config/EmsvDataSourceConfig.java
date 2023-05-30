@@ -25,7 +25,7 @@ import java.util.Properties;
  **/
 @Configuration
 @EnableTransactionManagement
-@MapperScan(basePackages = "com.side.collect.mapper.emsv", sqlSessionTemplateRef = "emsvSqlSessionTemplate")
+@MapperScan(basePackages = "com.wanda.epc.mapper.emsv", sqlSessionTemplateRef = "emsvSqlSessionTemplate")
 public class EmsvDataSourceConfig {
 
     @Bean(name = "emsvDataSource")
