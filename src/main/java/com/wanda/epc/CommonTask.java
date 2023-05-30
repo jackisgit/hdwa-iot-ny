@@ -29,11 +29,13 @@ public class CommonTask {
 
     @Autowired
     private CommonDevice device;
+
     @Autowired
     RedisUtil redisUtil;
 
-    @Value("${epc.gcId}")
-    private String gcId;
+    @Value("${wd.projectId}")
+    private String projectId;
+
     @Value("${epc.gatewayId}")
     private String gatewayId;
 
@@ -47,7 +49,7 @@ public class CommonTask {
 
     @Scheduled(cron = "0 0/3 * * * ?")
     public boolean processDataSync() throws Exception {
-        Set<String> keys = redisUtil.scan("data."+ "Pj" + gcId + "." + gatewayId + ".*");
+        Set<String> keys = redisUtil.scan("data." + projectId + "." + gatewayId + ".*");
         if (!CollectionUtils.isEmpty(keys)) {//data.开头的
             for (String key : keys) {
                 DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
