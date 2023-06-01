@@ -47,6 +47,8 @@ wd:
   projectId: Pj5001130030
 
 epc:
+  # 广场id
+  gcId: 5001130030
   # 能源表id
   buildingId: 5001130001
 

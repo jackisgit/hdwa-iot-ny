@@ -19,3 +19,5 @@ mybatis:
 epc:
   gatewayId: NYGL
   threadNum: 30
+
+beanName: sideServiceDevice
