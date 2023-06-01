@@ -38,7 +38,7 @@ public class OriginalDataSourceConfig {
     public SqlSessionFactory originalSqlSessionFactory(@Qualifier("originalDataSource") DataSource dataSource) throws Exception {
         SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
         sqlSessionFactoryBean.setDataSource(dataSource);
-        sqlSessionFactoryBean.setTypeAliasesPackage("com.side.collect.entity.original");
+        sqlSessionFactoryBean.setTypeAliasesPackage("com.wanda.epc.entity.original");
         sqlSessionFactoryBean.setPlugins(new Interceptor[]{mybatisSqlInterceptor()});
         sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().getResources("classpath*:mapper/original/*.xml"));
         return sqlSessionFactoryBean.getObject();

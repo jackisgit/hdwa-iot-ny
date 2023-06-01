@@ -1,6 +1,6 @@
 package com.wanda.epc.mapper.emsv;
 
-import com.wanda.epc.entity.FloorData;
+import com.wanda.epc.entity.emsv.FloorData;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 

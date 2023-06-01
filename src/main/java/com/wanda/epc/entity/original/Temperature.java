@@ -1,4 +1,4 @@
-package com.wanda.epc.entity;
+package com.wanda.epc.entity.original;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

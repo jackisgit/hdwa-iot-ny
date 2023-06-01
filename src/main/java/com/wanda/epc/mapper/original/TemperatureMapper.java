@@ -1,6 +1,6 @@
 package com.wanda.epc.mapper.original;
 
-import com.wanda.epc.entity.Temperature;
+import com.wanda.epc.entity.original.Temperature;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 

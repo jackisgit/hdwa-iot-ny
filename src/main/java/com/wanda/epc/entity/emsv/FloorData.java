@@ -1,4 +1,4 @@
-package com.wanda.epc.entity;
+package com.wanda.epc.entity.emsv;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;

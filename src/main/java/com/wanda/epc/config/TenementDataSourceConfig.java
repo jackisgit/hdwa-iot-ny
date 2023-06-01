@@ -37,7 +37,7 @@ public class TenementDataSourceConfig {
     public SqlSessionFactory tenementSqlSessionFactory(@Qualifier("tenementDataSource") DataSource dataSource) throws Exception {
         SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
         sqlSessionFactoryBean.setDataSource(dataSource);
-        sqlSessionFactoryBean.setTypeAliasesPackage("com.wanda.epc.entity.original");
+        sqlSessionFactoryBean.setTypeAliasesPackage("com.wanda.epc.entity.energydata");
         sqlSessionFactoryBean.setPlugins(new Interceptor[]{mybatisSqlInterceptor()});
         sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().getResources("classpath*:mapper/tenement/*.xml"));
         return sqlSessionFactoryBean.getObject();

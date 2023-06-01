@@ -1,6 +1,6 @@
 package com.wanda.epc.service;
 
-import com.wanda.epc.entity.Temperature;
+import com.wanda.epc.entity.original.Temperature;
 
 import java.util.List;
 

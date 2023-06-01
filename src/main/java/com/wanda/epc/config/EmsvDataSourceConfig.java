@@ -38,7 +38,7 @@ public class EmsvDataSourceConfig {
     public SqlSessionFactory emsvSqlSessionFactory(@Qualifier("emsvDataSource") DataSource dataSource) throws Exception {
         SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
         sqlSessionFactoryBean.setDataSource(dataSource);
-        sqlSessionFactoryBean.setTypeAliasesPackage("com.side.collect.entity.emsv");
+        sqlSessionFactoryBean.setTypeAliasesPackage("com.wanda.epc.entity.emsv");
         sqlSessionFactoryBean.setPlugins(new Interceptor[]{mybatisSqlInterceptor()});
         sqlSessionFactoryBean.setMapperLocations(new PathMatchingResourcePatternResolver().getResources("classpath*:mapper/emsv/*.xml"));
         return sqlSessionFactoryBean.getObject();

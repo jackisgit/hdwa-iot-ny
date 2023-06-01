@@ -2,7 +2,7 @@ package com.wanda.epc.service.impl;
 
 import cn.hutool.core.date.DateUtil;
 import com.wanda.epc.common.TemperatureControlProperties;
-import com.wanda.epc.entity.Temperature;
+import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.dto.TemperatureControlDto;
 import com.wanda.epc.entity.request.HourlyTemperatureRequest;
 import com.wanda.epc.entity.vo.HourlyTemperatureVo;
