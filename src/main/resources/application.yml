@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: jiaxing_nanhu
+    active: chongqing_banan
 
 # web访问端口号  约定：8088
 server:

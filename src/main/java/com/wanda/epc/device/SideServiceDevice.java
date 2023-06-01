@@ -4,7 +4,6 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.http.HttpRequest;
 import com.alibaba.fastjson.JSON;
 import com.wanda.epc.common.constant.SideConstant;
-import com.wanda.epc.constant.CollectConstant;
 import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.request.EnergyStatisticalRequest;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
@@ -239,4 +238,5 @@ public class SideServiceDevice extends BaseDevice {
             return monthStatistical;
         }
     }
+
 }

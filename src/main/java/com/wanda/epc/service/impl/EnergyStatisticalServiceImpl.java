@@ -6,7 +6,6 @@ import cn.hutool.http.HttpRequest;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.wanda.epc.common.constant.SideConstant;
-import com.wanda.epc.constant.CollectConstant;
 import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.request.EnergyStatisticalRequest;
 import com.wanda.epc.entity.vo.EnergyStatisticalVo;
@@ -38,7 +37,6 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Resource
     private EnergyStatisticalMapper energyStatisticalMapper;
 
-
     @Value("${queryRatedDataUrl}")
     private String queryRatedDataUrl;
 
@@ -51,15 +49,21 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Value("${queryDaySumRatedDataUrl}")
     private String queryDaySumRatedDataUrl;
 
+    @Value("${wd.projectId}")
+    private String projectId;
+
+    @Value("${epc.buildingId}")
+    private String buildingId;
+
     @Override
     public EnergyStatisticalVo getEnergyStatistical(EnergyStatisticalRequest request) {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
         String queryDayTime = DateUtil.format(new Date(), "yyyyMMdd");
         String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(SideConstant.BUILDING_ID).concat("_e1_t2");
+                .concat(buildingId).concat("_e1_t2");
         //天额定值
         Map<String, Object> ratedDataParamMap = new HashMap<>();
-        ratedDataParamMap.put("projectId", "Pj3304020130");
+        ratedDataParamMap.put("projectId", projectId);
         ratedDataParamMap.put("queryTime", queryTime);
         String body1 = HttpRequest.get(queryRatedDataUrl).header("Authorization", "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5").form(ratedDataParamMap).execute().body();
         List<RatedData> ratedData = JSON.parseArray(body1, RatedData.class);
@@ -72,7 +76,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
 
         //月额定值
         Map<String, Object> monthSumRatedDataParamMap = new HashMap<>();
-        monthSumRatedDataParamMap.put("projectId", "Pj3304020130");
+        monthSumRatedDataParamMap.put("projectId", projectId);
         monthSumRatedDataParamMap.put("queryTime", queryTime);
         String monthSumRatedDataResult = HttpRequest.get(queryMonthSumRatedDataUrl).header("Authorization", "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5").form(monthSumRatedDataParamMap).execute().body();
         RatedData monthSumRatedData = JSON.parseObject(monthSumRatedDataResult, RatedData.class);
@@ -82,7 +86,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         BigDecimal monthRated = BigDecimal.valueOf(monthSumRated);
         //年额定值
         Map<String, Object> yearSumRatedDataParamMap = new HashMap<>();
-        yearSumRatedDataParamMap.put("projectId", "Pj3304020130");
+        yearSumRatedDataParamMap.put("projectId", projectId);
         yearSumRatedDataParamMap.put("queryTime", queryTime);
         String yearSumRatedDataResult = HttpRequest.get(queryYearSumRatedDataUrl).header("Authorization", "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5").form(yearSumRatedDataParamMap).execute().body();
         JSONObject yearSumRatedData = JSON.parseObject(yearSumRatedDataResult, JSONObject.class);
@@ -90,7 +94,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
 //        Double yearSumRated = 9754210.9;//yearSumRatedData.getRatedValue();
         //今日定额
         Map<String, Object> daySumRatedDataParamMap = new HashMap<>();
-        daySumRatedDataParamMap.put("projectId", "Pj3304020130");
+        daySumRatedDataParamMap.put("projectId", projectId);
         daySumRatedDataParamMap.put("queryTime", queryDayTime);
         String daySumRatedDataResult = HttpRequest.get(queryDaySumRatedDataUrl).header("Authorization", "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5").form(daySumRatedDataParamMap).execute().body();
         RatedData daySumRatedData = JSON.parseObject(daySumRatedDataResult, RatedData.class);
@@ -132,11 +136,11 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         //开始统计时间
         calendar.setTime(nyDate);
         for (int i = 0; i <= calendarNow.get(Calendar.MONTH); i++) {
-            yearCount = yearCount + getMonth(calendarNow.get(Calendar.YEAR), i + 1, SideConstant.BUILDING_ID);
+            yearCount = yearCount + getMonth(calendarNow.get(Calendar.YEAR), i + 1, buildingId);
         }
         //5.算出去年能耗总数
         for (int i = 0; i <= 12; i++) {
-            lastYearCount = lastYearCount + getMonth(calendarNow.get(Calendar.YEAR) - 1, i + 1, SideConstant.BUILDING_ID);
+            lastYearCount = lastYearCount + getMonth(calendarNow.get(Calendar.YEAR) - 1, i + 1, buildingId);
         }
         BigDecimal yearRated = BigDecimal.valueOf(Double.valueOf(yearValue));
         BigDecimal yearUsage = BigDecimal.valueOf(yearCount).divide(yearRated, RoundingMode.UP);
@@ -155,7 +159,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     public List<TwentyFourPowerVo> getWeekEnergyStatistical(EnergyStatisticalRequest request) {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
         String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(SideConstant.BUILDING_ID).concat("_e1_t2");
+                .concat(buildingId).concat("_e1_t2");
         //前7天额定值
         //如果前7天有上个月数据，需要两张表合并查询
         Calendar calendar = new GregorianCalendar();
@@ -164,7 +168,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         String lastMonthQueryTime = DateUtil.format(calendar.getTime(), "yyyyMM");
         String lastMonthTableName = lastMonthQueryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME)
                 .concat("_")
-                .concat(SideConstant.BUILDING_ID).concat("_e1_t2");
+                .concat(buildingId).concat("_e1_t2");
         List<TwentyFourPowerVo> lastActualUsageList = energyStatisticalMapper.lastDayStatistical(tableName, lastMonthTableName);
         return lastActualUsageList;
     }

@@ -40,6 +40,4 @@ public class SideConstant {
      */
     public static final String ENERGY_DATA_TABLE_NAME = "energydata";
 
-    public static final String BUILDING_ID = "";
-
 }

@@ -10,6 +10,7 @@
     </parent>
 
     <artifactId>iot_epc_ny</artifactId>
+    <version>1.0.0-R20230601</version>    <!--    大的版本升级修改第一位;大的bug修复-修改第二位;小的bug修复修改第三位;-->
 
     <properties>
         <fast.json.version>2.0.12.graal</fast.json.version>
@@ -31,7 +32,6 @@
         <java.version>1.8</java.version>
         <iot_epc_common.version>1.0.0</iot_epc_common.version>
     </properties>
-
 
     <dependencies>
         <dependency>
@@ -113,16 +113,16 @@
             <version>${swagger-bootstrap-ui.version}</version>
         </dependency>
         <!--引入日志依赖 抽象层 与 实现层-->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>${slf4j-api.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-log4j12</artifactId>
-            <version>${slf4j-log4j12.version}</version>
-        </dependency>
+        <!--<dependency>-->
+            <!--<groupId>org.slf4j</groupId>-->
+            <!--<artifactId>slf4j-api</artifactId>-->
+            <!--<version>${slf4j-api.version}</version>-->
+        <!--</dependency>-->
+        <!--<dependency>-->
+            <!--<groupId>org.slf4j</groupId>-->
+            <!--<artifactId>slf4j-log4j12</artifactId>-->
+            <!--<version>${slf4j-log4j12.version}</version>-->
+        <!--</dependency>-->
 
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -136,10 +136,5 @@
         </dependency>
 
     </dependencies>
-
-
-    <build>
-        <finalName>IEPC_ODBC_NY</finalName>
-    </build>
 
 </project>
