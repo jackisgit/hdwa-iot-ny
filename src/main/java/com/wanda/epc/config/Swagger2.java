@@ -12,7 +12,7 @@ import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 @Configuration
-@EnableSwagger2
+//@EnableSwagger2
 public class Swagger2 {
     // http://localhost:8088/swagger-ui.html
     // http://localhost:8088/doc.html
@@ -25,7 +25,7 @@ public class Swagger2 {
                 .apiInfo(apiInfo())
                 .select()
                 // 指定controller包
-                .apis(RequestHandlerSelectors.basePackage("com.side.collect.controller"))
+                .apis(RequestHandlerSelectors.basePackage("com.wanda.epc.controller"))
                 .paths(PathSelectors.any())
                 .build();
     }
