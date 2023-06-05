@@ -1,4 +1,4 @@
-package com.wanda.epc.mapper.tenement;
+package com.wanda.epc.mapper.energy;
 
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 import org.apache.ibatis.annotations.Mapper;

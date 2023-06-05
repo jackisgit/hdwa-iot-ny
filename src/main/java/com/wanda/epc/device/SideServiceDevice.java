@@ -7,7 +7,7 @@ import com.wanda.epc.common.constant.SideConstant;
 import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.request.EnergyStatisticalRequest;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
-import com.wanda.epc.mapper.tenement.EnergyStatisticalMapper;
+import com.wanda.epc.mapper.energy.EnergyStatisticalMapper;
 import com.wanda.epc.param.DeviceMessage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

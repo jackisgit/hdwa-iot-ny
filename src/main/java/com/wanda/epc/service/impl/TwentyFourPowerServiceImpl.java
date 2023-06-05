@@ -5,7 +5,7 @@ import com.wanda.epc.common.constant.SideConstant;
 import com.wanda.epc.entity.dto.TwentyFourPowerVoDto;
 import com.wanda.epc.entity.request.TwentyFourPowerRequest;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
-import com.wanda.epc.mapper.tenement.TwentyFourPowerMapper;
+import com.wanda.epc.mapper.energy.TwentyFourPowerMapper;
 import com.wanda.epc.service.ITwentyFourPowerService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

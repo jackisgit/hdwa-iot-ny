@@ -1,5 +1,6 @@
-package com.wanda.epc.config;
+package com.wanda.epc.config.datasource;
 
+import com.wanda.epc.config.MybatisSqlInterceptor;
 import org.apache.ibatis.plugin.Interceptor;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
