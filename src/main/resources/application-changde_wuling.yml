@@ -1,0 +1,91 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.10.49.62:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.10.49.62:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.10.49.62:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.10.49.130:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.10.49.130:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.10.49.130:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.10.49.130:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj4307020030
+
+epc:
+  # 广场id
+  gcId: 4307020030
+  # 能源表id
+  buildingId: 4307020001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "7001,7002,7003,7004,7005,7006,7007,7008,7009,7010"
+      "2F": "7011,7012,7013,7014,7015,7016,7017"
+      "3F": "7018,7019,7020,7021,7022"
+      "4F": "7023,7024,7025"
+      "5F": "7026"
+    pointMap:
+      "7001": "1F迪卡侬店内"
+      "7002": "1036 1037店铺中间消防栓"
+      "7003": "1030 1031店铺中间消防栓"
+      "7004": "1024 1025店铺中间消防栓"
+      "7005": "1060 1061店铺中间消防栓"
+      "7006": "1011 1012店铺中间消防栓"
+      "7007": "1004 1005店铺中间消防栓"
+      "7008": "1F优衣库店内"
+      "7009": "1F宝贝王店内"
+      "7010": "1F H M店内"
+      "7011": "2003 2004店铺中间消防栓"
+      "7012": "2011 2012店铺中间消防栓"
+      "7013": "2019 2020A店铺中间消防栓"
+      "7014": "2026 2027店铺中间消防栓"
+      "7015": "2033 2034店铺中间消防栓"
+      "7016": "2F孩子王店内"
+      "7017": "3F大玩家店内"
+      "7018": "3030 3031店铺中间消防栓"
+      "7019": "3056 3057店铺中间消防栓"
+      "7020": "3019 3020店铺中间消防栓"
+      "7021": "3011 3012店铺中间消防栓"
+      "7022": "3003 3004店铺中间消防栓"
+      "7023": "4005A 4005B店铺中间消防栓"
+      "7024": "4F金重庆火锅店铺旁消防栓"
+      "7025": "4034 4035店铺中间消防栓"
+      "7026": "5F影城店内"
+

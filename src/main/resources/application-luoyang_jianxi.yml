@@ -52,7 +52,7 @@ epc:
   # 能源表id
   buildingId: 4103010001
 
-# 能源温控点位
+# 能源温控点位-待修改
 temperature:
   control:
     floorMap:
