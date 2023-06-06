@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.41.5.236:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.41.5.236:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.41.5.236:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.41.5.211:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.41.5.211:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.41.5.211:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.41.5.211:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj1301080090
+
+epc:
+  # 广场id
+  gcId: 1301080090
+  # 能源表id
+  buildingId: 1301080001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "9901,9902,9903,9904,9905,9906,9907,9909,9910,9911"
+      "2F": "9912,9913,9914,9915,9916,9917,9918,9919"
+      "3F": "9908,9920,9921,9922,9923,9924,9925,9926"
+    pointMap:
+      "9901": "一层C&A"
+      "9902": "一层H&M"
+      "9903": "一层北中庭"
+      "9904": "一层2#门"
+      "9905": "一层中街北"
+      "9906": "一层3#门"
+      "9907": "一层MUJI"
+      "9908": "三层影城"
+      "9909": "一层中街南"
+      "9910": "一层南中庭"
+      "9911": "一层1#门"
+      "9912": "二层西街"
+      "9913": "二层南中庭"
+      "9914": "二层南街"
+      "9915": "二层中街南"
+      "9916": "苏宁易购"
+      "9917": "二层中街北"
+      "9918": "二层北中庭"
+      "9919": "二层北街"
+      "9920": "三层南中庭"
+      "9921": "三层南街"
+      "9922": "三层西街"
+      "9923": "三层中街"
+      "9924": "三层孩子王"
+      "9925": "三层北中庭"
+      "9926": "三层北街"
+
