@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
+
 /**
  * @program: side-collect-service
  * @description: 额定值
@@ -22,8 +24,8 @@ public class RatedData {
 
     private Long id;
 
-    @ApiModelProperty(value = "额定能耗")
-    private Double ratedValue;
+    @ApiModelProperty(value = "能耗定额")
+    private BigDecimal ratedValue;
 
     @ApiModelProperty(value = "时间")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -31,4 +33,3 @@ public class RatedData {
     private String time;
 
 }
-

@@ -47,6 +47,8 @@ wd:
   projectId: Pj3304020130
 
 epc:
+  # 广场id
+  gcId: 3304020130
   # 能源表id
   buildingId: 3304010001
 

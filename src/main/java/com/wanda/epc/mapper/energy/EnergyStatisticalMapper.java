@@ -4,6 +4,7 @@ import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -15,16 +16,27 @@ import java.util.List;
 @Mapper
 public interface EnergyStatisticalMapper {
 
-
     /**
-     * 统计月度能耗
+     * 统计日实际能耗
      * @return
      */
-    Double monthStatistical(@Param("tableName") String tableName);
-
+    BigDecimal getDay(@Param("tableName") String tableName, @Param("timefrom") String timefrom);
 
     /**
-     * 统计日能耗
+     * 统计月实际能耗
+     * @return
+     */
+    BigDecimal getMonth(@Param("tableName") String tableName);
+
+    /**
+     *
+     * 统计周实际能耗
+     * @return
+     */
+    BigDecimal getWeek(@Param("tableName") String tableName);
+
+    /**
+     * 查询当月每日实际能耗
      * @return
      */
     List<TwentyFourPowerVo> dayStatistical(@Param("tableName") String tableName);
@@ -36,11 +48,4 @@ public interface EnergyStatisticalMapper {
     List<TwentyFourPowerVo> lastDayStatistical(@Param("tableName") String tableName,
                                                @Param("lastMonthTableName") String lastMonthTableName);
 
-
-    /**
-     *
-     * 统计周能耗
-     * @return
-     */
-    Double weekStatistical(@Param("tableName") String tableName);
 }

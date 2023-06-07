@@ -1,9 +1,10 @@
 package com.wanda.epc.service;
 
-import com.wanda.epc.entity.request.EnergyStatisticalRequest;
 import com.wanda.epc.entity.vo.EnergyStatisticalVo;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -18,17 +19,40 @@ public interface IEnergyStatisticalService {
     /**
      * 能源统计
      *
-     * @param request
      * @return
      */
-    EnergyStatisticalVo getEnergyStatistical(EnergyStatisticalRequest request);
+    EnergyStatisticalVo getEnergyStatistical();
 
     /**
      * 7天能源统计
      *
-     * @param request
      * @return
      */
-    List<TwentyFourPowerVo> getWeekEnergyStatistical(EnergyStatisticalRequest request);
+    List<TwentyFourPowerVo> getWeekEnergyStatistical();
+
+    /**
+     * 日实际能耗
+     *
+     * @param localDate
+     * @return
+     */
+    BigDecimal getDay(LocalDate localDate);
+
+    /**
+     * 月实际能耗
+     *
+     * @param year
+     * @param month
+     * @return
+     */
+    BigDecimal getMonth(int year, int month);
+
+    /**
+     * 年实际能耗
+     *
+     * @param year
+     * @return
+     */
+    BigDecimal getYear(int year);
 
 }

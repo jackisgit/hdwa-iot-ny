@@ -1,13 +1,11 @@
 package com.wanda.epc.controller;
 
 import com.wanda.epc.common.api.Result;
-import com.wanda.epc.entity.request.EnergyStatisticalRequest;
 import com.wanda.epc.entity.vo.EnergyStatisticalVo;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 import com.wanda.epc.service.IEnergyStatisticalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,14 +25,14 @@ public class EnergyStatisticalController {
     private IEnergyStatisticalService energyStatisticalService;
 
     @PostMapping("/statistical")
-    Result<EnergyStatisticalVo> getEnergyStatistical(@RequestBody EnergyStatisticalRequest request) {
-        EnergyStatisticalVo energyStatistical = energyStatisticalService.getEnergyStatistical(request);
+    Result<EnergyStatisticalVo> getEnergyStatistical() {
+        EnergyStatisticalVo energyStatistical = energyStatisticalService.getEnergyStatistical();
         return Result.data(energyStatistical);
     }
 
     @PostMapping("/weekEnergyStatistical")
-    Result<List<TwentyFourPowerVo>> getWeekEnergyStatistical(@RequestBody EnergyStatisticalRequest request) {
-        List<TwentyFourPowerVo> weekEnergyStatistical = energyStatisticalService.getWeekEnergyStatistical(request);
+    Result<List<TwentyFourPowerVo>> getWeekEnergyStatistical() {
+        List<TwentyFourPowerVo> weekEnergyStatistical = energyStatisticalService.getWeekEnergyStatistical();
         return Result.data(weekEnergyStatistical);
     }
 

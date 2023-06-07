@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -24,17 +25,15 @@ import java.util.Date;
 @ApiModel(value = "24小时功率监测响应对象")
 public class TwentyFourPowerVo {
 
-    @ApiModelProperty(value = "功率值")
-    private Double powerValue;
-
+    @ApiModelProperty(value = "实际能耗")
+    private BigDecimal powerValue;
 
     @ApiModelProperty(value = "时间")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(timezone = "GMT+8", pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date timeFrom;
+    private String timeFrom;
 
-    @ApiModelProperty(value = "额定能耗")
-    private Double ratedValue;
-
+    @ApiModelProperty(value = "能耗定额")
+    private BigDecimal ratedValue;
 
 }
