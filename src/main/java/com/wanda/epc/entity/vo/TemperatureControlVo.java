@@ -19,7 +19,7 @@ public class TemperatureControlVo {
 
     private String floorName;
 
-    private String dataSign;
+    private Double dataSign;
 
     private int time;
 

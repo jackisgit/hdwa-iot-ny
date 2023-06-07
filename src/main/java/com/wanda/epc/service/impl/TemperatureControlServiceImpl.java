@@ -54,7 +54,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
             List<String> firstList = Arrays.asList(floor.getValue().split(","));
             TemperatureControlVo temperatureControlVo = new TemperatureControlVo();
             temperatureControlVo.setFloorName(floor.getKey());
-            temperatureControlVo.setDataSign(String.valueOf(queryTemperature(firstList, startTime, tableName)));
+            temperatureControlVo.setDataSign(queryTemperature(firstList, startTime, tableName));
             resultList.add(temperatureControlVo);
         }
         return resultList;
@@ -79,7 +79,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
                     temperatureControlVo.setColour(0);
                 }
                 temperatureControlVo.setFloorName(temperature.getPoint());
-                temperatureControlVo.setDataSign(temperature.getData() != null ? String.valueOf(temperature.getData()) : "0");
+                temperatureControlVo.setDataSign(temperature.getData() != null ? temperature.getData() : 0);
                 return temperatureControlVo;
             }).collect(Collectors.toList());
         }
@@ -100,7 +100,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
                 if (StringUtils.isNotBlank(localName)) {
                     TemperatureControlVo vo = new TemperatureControlVo();
                     vo.setLocation(localName);
-                    vo.setDataSign(String.valueOf(data.getData()));
+                    vo.setDataSign(data.getData());
                     result.add(vo);
                 }
             });
@@ -127,7 +127,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
                     temperatureControlVo.setColour(0);
                 }
                 temperatureControlVo.setLocation(temperature.getPoint());
-                temperatureControlVo.setDataSign(temperature.getData() != null ? String.valueOf(temperature.getData()) : "0");
+                temperatureControlVo.setDataSign(temperature.getData() != null ? temperature.getData() : 0);
                 list.add(temperatureControlVo);
             });
         }
