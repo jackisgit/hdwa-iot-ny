@@ -22,12 +22,19 @@
             parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
         SELECT
             sign as dataSign,
-            ROUND(AVG(data), 2) as data
+            data
         FROM
             ${dto.tableName}
         WHERE
             funcid = #{dto.funcId}
-            AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
+            <choose>
+                <when test="dto.receivetime != null and dto.receivetime != ''">
+                    AND receivetime = #{dto.receivetime}
+                </when>
+                <otherwise>
+                    AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
+                </otherwise>
+            </choose>
             <if test="list != null and list.size() > 0">
                 AND sign IN
                 <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
@@ -39,15 +46,33 @@
 
     <select id="getHourlyTemperature" resultType="com.wanda.epc.entity.vo.HourlyTemperatureVo"
             parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
-        SELECT ROUND(AVG(`data`),2) as signData,DATE_FORMAT(
-        concat( date( receivetime ), ' ', HOUR ( receivetime ), ':', floor( MINUTE ( receivetime ) / 10 ) * 10 ),
-        '%Y-%m-%d %H:%i'
-        ) AS time FROM ${dto.tableName} WHERE funcid = #{dto.funcId} AND receivetime>=
-        DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' ) AND sign IN
-        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-            ${item}
-        </foreach>
+        SELECT
+            ROUND(AVG(`data`),2) as signData,
+            DATE_FORMAT(
+              concat( date( receivetime ), ' ', HOUR ( receivetime ), ':', floor( MINUTE ( receivetime ) / 10 ) * 10 ),
+              '%Y-%m-%d %H:%i'
+            ) AS time
+        FROM
+            ${dto.tableName}
+        WHERE
+            funcid = #{dto.funcId}
+            AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' )
+            AND sign IN
+            <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+                ${item}
+            </foreach>
         GROUP BY time
+    </select>
+
+    <select id="getLastReceivetime" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT
+            receivetime
+        FROM
+            ${tableName}
+        WHERE
+            funcid = 209
+        ORDER BY receivetime DESC
+        LIMIT 1
     </select>
 
 </mapper>

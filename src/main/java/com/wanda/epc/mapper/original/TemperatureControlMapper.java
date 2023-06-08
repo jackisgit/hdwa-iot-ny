@@ -17,13 +17,12 @@ import java.util.List;
 @Repository
 public interface TemperatureControlMapper {
 
-
     Double getData(@Param("dto") TemperatureControlDto temperatureControlDto, @Param("list") List list);
-
 
     List<SignDataVo> getTemperatureData(@Param("dto") TemperatureControlDto temperatureControlDto, @Param("list") List list);
 
-
     List<HourlyTemperatureVo> getHourlyTemperature(@Param("dto") TemperatureControlDto temperatureControlDt, @Param("list") List list);
+
+    String getLastReceivetime(@Param("tableName") String tableName);
 
 }
