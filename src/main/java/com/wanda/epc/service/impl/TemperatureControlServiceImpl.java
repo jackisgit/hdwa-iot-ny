@@ -2,8 +2,8 @@ package com.wanda.epc.service.impl;
 
 import cn.hutool.core.date.DateUtil;
 import com.wanda.epc.common.TemperatureControlProperties;
-import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.dto.TemperatureControlDto;
+import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.request.HourlyTemperatureRequest;
 import com.wanda.epc.entity.vo.HourlyTemperatureVo;
 import com.wanda.epc.entity.vo.SignDataVo;
@@ -11,6 +11,7 @@ import com.wanda.epc.entity.vo.TemperatureControlVo;
 import com.wanda.epc.mapper.original.TemperatureControlMapper;
 import com.wanda.epc.service.ITemperatureControlService;
 import com.wanda.epc.service.ITemperatureService;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
  * @author: LianYanFei
  * @create: 2022-08-26 11:38
  **/
+@Slf4j
 @Service
 public class TemperatureControlServiceImpl implements ITemperatureControlService {
 
@@ -93,17 +95,19 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         String startTime = DateUtil.format(DateUtil.beginOfDay(new Date()), "yyyy-MM-dd");
         String tableName = month.concat("_monthdata_").concat(buildingId);
         TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).startTime(startTime).build();
-        List<SignDataVo> temperatureData = temperatureControlMapper.getTemperatureData(controlDto);
-        if (!CollectionUtils.isEmpty(temperatureData)) {
-            temperatureData.forEach(data -> {
-                String localName = temperatureControlProperties.getPointMap().get(data.getDataSign());
-                if (StringUtils.isNotBlank(localName)) {
-                    TemperatureControlVo vo = new TemperatureControlVo();
-                    vo.setLocation(localName);
-                    vo.setDataSign(data.getData());
-                    result.add(vo);
-                }
-            });
+        List<String> list = new ArrayList<>(temperatureControlProperties.getPointMap().keySet());
+        List<SignDataVo> temperatureData = temperatureControlMapper.getTemperatureData(controlDto, list);
+        for (String sign : list) {
+            SignDataVo signDataVo = temperatureData.stream().filter((data) -> Objects.equals(sign, data.getDataSign())).findAny().orElse(null);
+            String localName = temperatureControlProperties.getPointMap().get(sign);
+            if (Objects.nonNull(signDataVo)) {
+                TemperatureControlVo vo = new TemperatureControlVo();
+                vo.setLocation(localName);
+                vo.setDataSign(signDataVo.getData());
+                result.add(vo);
+            } else {
+                log.error("温控点位无数据，请检查数据库数据. tableName: {}, sign: {}, localName: {}", tableName, sign, localName);
+            }
         }
         return result;
     }

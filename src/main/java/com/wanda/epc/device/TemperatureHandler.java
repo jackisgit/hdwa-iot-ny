@@ -1,6 +1,7 @@
 package com.wanda.epc.device;
 
 import cn.hutool.core.lang.UUID;
+import cn.hutool.json.JSONUtil;
 import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.vo.TemperatureControlVo;
 import com.wanda.epc.service.ITemperatureControlService;
@@ -38,6 +39,7 @@ public class TemperatureHandler {
      * @throws Exception
      */
     public void processData() throws Exception {
+        log.info("=====================开始进行环境温度数据采集=====================");
         // 楼层温度
         List<TemperatureControlVo> floorData = iTemperatureControlService.getFloorData();
         if (!CollectionUtils.isEmpty(floorData)) {
@@ -50,12 +52,14 @@ public class TemperatureHandler {
             saveOrUpdateList(temperatureData, "1");
         }
         log.info("温控点位同步完成");
+        log.info("=====================环境温度数据采集完成=====================");
     }
 
     @Transactional(rollbackFor = Exception.class)
     public void saveOrUpdateList(List<TemperatureControlVo> list, String type) {
         for (TemperatureControlVo vo : list) {
             if (Objects.isNull(vo.getDataSign())) {
+                log.error("温控点位无数据，请检查数据库数据. temperature: {}", JSONUtil.toJsonStr(vo));
                 continue;
             }
             String floorName = StringUtils.isNotBlank(vo.getFloorName()) ? vo.getFloorName() : vo.getLocation();

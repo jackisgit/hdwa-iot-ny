@@ -29,8 +29,7 @@
         select *
         from temperature
         where type = #{type}
-        ORDER BY create_time ASC
+        ORDER BY `point` ASC
     </select>
-
 
 </mapper>

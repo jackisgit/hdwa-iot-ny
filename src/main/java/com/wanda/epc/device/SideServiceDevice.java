@@ -45,6 +45,7 @@ public class SideServiceDevice extends BaseDevice {
 
     @Override
     public boolean processData() throws Exception {
+        log.info("=====================开始进行能耗采集=====================");
         Set<String> keys = redisUtil.scan(this.projectId + "." + this.gatewayId + ".*");
         if (!CollectionUtils.isEmpty(keys)) {
             LocalDate nowDate = LocalDate.now();
@@ -71,6 +72,7 @@ public class SideServiceDevice extends BaseDevice {
                 }
             }
         }
+        log.info("=====================能耗采集完成=====================");
         return true;
     }
 

@@ -4,28 +4,36 @@
 
     <select id="getData" resultType="java.lang.Double" parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
         SELECT
-        ROUND(AVG(data),2)
+            ROUND(AVG(data), 2)
         FROM
-        ${dto.tableName}
+            ${dto.tableName}
         WHERE
-        funcid = #{dto.funcId}
-        AND receivetime>= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' )
-        AND sign IN
-        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-            ${item}
-        </foreach>
-        ORDER BY
-        receivetime DESC
+            funcid = #{dto.funcId}
+            AND receivetime>= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' )
+            AND sign IN
+            <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+                ${item}
+            </foreach>
+        ORDER BY receivetime DESC
     </select>
 
 
     <select id="getTemperatureData" resultType="com.wanda.epc.entity.vo.SignDataVo"
             parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
-        SELECT sign                as dataSign,
-               ROUND(AVG(data), 2) as data
-        FROM ${dto.tableName}
-        WHERE funcid = #{dto.funcId}
-          AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
+        SELECT
+            sign as dataSign,
+            ROUND(AVG(data), 2) as data
+        FROM
+            ${dto.tableName}
+        WHERE
+            funcid = #{dto.funcId}
+            AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
+            <if test="list != null and list.size() > 0">
+                AND sign IN
+                <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+                    ${item}
+                </foreach>
+            </if>
         GROUP BY sign
     </select>
 
@@ -40,6 +48,6 @@
             ${item}
         </foreach>
         GROUP BY time
-
     </select>
+
 </mapper>
