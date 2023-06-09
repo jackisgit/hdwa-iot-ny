@@ -29,6 +29,4 @@ public class TemperatureControlDto {
 
     private List<String> list;
 
-    private String receivetime;
-
 }

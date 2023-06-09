@@ -21,22 +21,27 @@
     <select id="getTemperatureData" resultType="com.wanda.epc.entity.vo.SignDataVo"
             parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
         SELECT
-            sign as dataSign,
-            data
+            t1.sign AS dataSign,
+            t1.data
         FROM
-            ${dto.tableName}
+            ${dto.tableName} t1
+        INNER JOIN (
+            SELECT `sign`,MAX(receivetime) receivetime FROM ${dto.tableName}
+            WHERE
+                funcid = #{dto.funcId}
+                <if test="list != null and list.size() > 0">
+                    AND sign IN
+                    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+                        ${item}
+                    </foreach>
+                </if>
+            GROUP BY `sign`
+            ORDER BY receivetime DESC
+        ) t2 ON t1.sign = t2.sign AND t1.receivetime = t2.receivetime
         WHERE
-            funcid = #{dto.funcId}
-            <choose>
-                <when test="dto.receivetime != null and dto.receivetime != ''">
-                    AND receivetime >= DATE_FORMAT(#{dto.receivetime,jdbcType=VARCHAR}, '%Y-%m-%d %H:%i:%s')
-                </when>
-                <otherwise>
-                    AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d')
-                </otherwise>
-            </choose>
+            t1.funcid = #{dto.funcId}
             <if test="list != null and list.size() > 0">
-                AND sign IN
+                AND t1.sign IN
                 <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
                     ${item}
                 </foreach>
@@ -61,23 +66,6 @@
                 ${item}
             </foreach>
         GROUP BY time
-    </select>
-
-    <select id="getLastReceivetime" resultType="java.lang.String">
-        SELECT
-            date_format(receivetime, '%Y-%m-%d %H:%i:%s')
-        FROM
-            ${tableName}
-        WHERE
-            funcid = 209
-            <if test="list != null and list.size() > 0">
-                AND sign IN
-                <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-                    ${item}
-                </foreach>
-            </if>
-        ORDER BY receivetime DESC
-        LIMIT 1
     </select>
 
 </mapper>

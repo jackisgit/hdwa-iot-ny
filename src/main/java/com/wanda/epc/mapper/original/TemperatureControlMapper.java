@@ -23,6 +23,4 @@ public interface TemperatureControlMapper {
 
     List<HourlyTemperatureVo> getHourlyTemperature(@Param("dto") TemperatureControlDto temperatureControlDt, @Param("list") List list);
 
-    String getLastReceivetime(@Param("tableName") String tableName, @Param("list") List list);
-
 }

@@ -92,12 +92,9 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
     public List<TemperatureControlVo> getTemperatureData() {
         List<TemperatureControlVo> result = new ArrayList<>();
         String month = DateUtil.format(new Date(), "yyyyMM");
-        String startTime = DateUtil.format(DateUtil.beginOfDay(new Date()), "yyyy-MM-dd");
         String tableName = month.concat("_monthdata_").concat(buildingId);
-        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).startTime(startTime).build();
+        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).build();
         List<String> list = new ArrayList<>(temperatureControlProperties.getPointMap().keySet());
-        // 查询最新更新时间
-        controlDto.setReceivetime(temperatureControlMapper.getLastReceivetime(tableName, list));
         List<SignDataVo> temperatureData = temperatureControlMapper.getTemperatureData(controlDto, list);
         for (String sign : list) {
             SignDataVo signDataVo = temperatureData.stream().filter((data) -> Objects.equals(sign, data.getDataSign())).findAny().orElse(null);
