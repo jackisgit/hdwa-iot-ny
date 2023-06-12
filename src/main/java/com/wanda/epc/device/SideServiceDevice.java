@@ -51,6 +51,9 @@ public class SideServiceDevice extends BaseDevice {
             LocalDate nowDate = LocalDate.now();
             for (String key : keys) {
                 DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
+                if (dm == null) {
+                    continue;
+                }
                 if (Objects.equals(dm.getOutParamId(), "EMCU_DailyAccE")) {
                     BigDecimal day = energyStatisticalService.getDay(nowDate);
                     log.info("=========日能耗：{}", day);
