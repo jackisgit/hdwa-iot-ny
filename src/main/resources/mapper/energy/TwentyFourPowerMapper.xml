@@ -4,7 +4,7 @@
 
     <select id="getTwentyFourPower" resultType="com.wanda.epc.entity.vo.TwentyFourPowerVo" parameterType="com.wanda.epc.entity.dto.TwentyFourPowerVoDto">
 		SELECT
-			DATA*2 AS powerValue,
+			`data` AS powerValue,
 			timefrom AS timeFrom
 			FROM ${dto.tableName}
 		WHERE
