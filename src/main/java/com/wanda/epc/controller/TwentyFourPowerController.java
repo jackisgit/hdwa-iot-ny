@@ -27,8 +27,8 @@ public class TwentyFourPowerController {
 
 
     @PostMapping("/queryTwentyFourPower")
-    private Result<List<TwentyFourPowerVo>> queryTwentyFourPower(@RequestBody TwentyFourPowerRequest request) {
-        List<TwentyFourPowerVo> twentyFourPower = twentyFourPowerService.getTwentyFourPower(request);
+    private Result<List<TwentyFourPowerVo>> queryTwentyFourPower() {
+        List<TwentyFourPowerVo> twentyFourPower = twentyFourPowerService.getTwentyFourPower();
         return Result.data(twentyFourPower);
     }
 

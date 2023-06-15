@@ -29,13 +29,15 @@ public class TwentyFourPowerServiceImpl implements ITwentyFourPowerService {
     @Value("${epc.buildingId}")
     private String buildingId;
 
+    @Value("${power.tableSuffix}")
+    private String tableSuffix;
+
     @Override
-    public List<TwentyFourPowerVo> getTwentyFourPower(TwentyFourPowerRequest request) {
-        //组装表名称 202208_tenementdata_1101050001_e1_t1
+    public List<TwentyFourPowerVo> getTwentyFourPower() {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
         String queryNowTime = DateUtil.format(DateUtil.beginOfDay(new Date()), "yyyy-MM-dd");
         String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(buildingId).concat("_e1_t0");
+                .concat(buildingId).concat("_").concat(tableSuffix);
         TwentyFourPowerVoDto twentyFourPowerVoDto = TwentyFourPowerVoDto.builder().tableName(tableName).nowDate(queryNowTime).build();
         return twentyFourPowerMapper.getTwentyFourPower(twentyFourPowerVoDto);
     }

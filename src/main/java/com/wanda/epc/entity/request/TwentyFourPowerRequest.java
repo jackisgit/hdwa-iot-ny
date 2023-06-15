@@ -22,4 +22,5 @@ public class TwentyFourPowerRequest implements Serializable {
 
     @ApiModelProperty(value = "项目ID")
     private String projectId;
+
 }

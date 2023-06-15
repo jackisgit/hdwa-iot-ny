@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1893
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.119.11.30:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.119.11.30:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.119.11.30:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.119.11.150:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.119.11.150:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.119.11.150:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.119.11.150:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3310020020
+
+epc:
+  # 广场id
+  gcId: 3310020020
+  # 能源表id
+  buildingId: 3310000001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "5001,5002,5003,5004,5005,5006,5030,5031,5009,5010"
+      "2F": "5011,5012,5013,5014,5015"
+      "3F": "5016,5017,5018,5019,5020,5021,5022,5023,5024"
+      "4F": "5025"
+    pointMap:
+      "5001": "1层店铺1001 1002中间公区"
+      "5002": "1层店铺1005 1006中间公区"
+      "5003": "1层店铺1011 1012中间公区"
+      "5004": "1层优衣库"
+      "5005": "1层华为旁边"
+      "5006": "1层店铺1018旁边"
+      "5030": "主题街区东"
+      "5031": "主体街区西"
+      "5009": "1层店铺1029 1030中间公区"
+      "5010": "1层店铺1032 1033中间公区"
+      "5011": "滔博运动"
+      "5012": "2层店铺2018旁边或公区扶梯旁边"
+      "5013": "孩子王门口"
+      "5014": "孩子王"
+      "5015": "2032-2035中间公区"
+      "5016": "健身门口"
+      "5017": "3层店铺3005B旁边电梯边"
+      "5018": "3层店铺3008旁边"
+      "5019": "3层公区中央扶梯附近"
+      "5020": "3层店铺3018旁边"
+      "5021": "3051旁边"
+      "5022": "3层店铺3021附近"
+      "5023": "3051旁次主力店"
+      "5024": "大玩家"
+      "5025": "4层万达影城"
+

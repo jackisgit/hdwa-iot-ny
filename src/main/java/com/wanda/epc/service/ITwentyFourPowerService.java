@@ -1,6 +1,5 @@
 package com.wanda.epc.service;
 
-import com.wanda.epc.entity.request.TwentyFourPowerRequest;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 
 import java.util.List;
@@ -16,9 +15,8 @@ public interface ITwentyFourPowerService {
     /**
      * 查询24小时功率数据
      *
-     * @param request
      * @return
      */
-    List<TwentyFourPowerVo> getTwentyFourPower(TwentyFourPowerRequest request);
+    List<TwentyFourPowerVo> getTwentyFourPower();
 
 }
