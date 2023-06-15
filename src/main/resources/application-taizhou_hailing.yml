@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.57.5.224:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.57.5.224:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.57.5.224:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.57.5.30:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.57.5.30:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.57.5.30:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.57.5.30:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3212020030
+
+epc:
+  # 广场id
+  gcId: 3212020030
+  # 能源表id
+  buildingId: 3212020001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "5001,5002,5003,5004,5005,5006,5007,5008,5009,5010"
+      "2F": "5011,5012,5013,5014,5015,5016,5017"
+      "3F": "5018,5019,5020,5021,5022,5023,5024,5025,5026"
+    pointMap:
+      "5001": "一层星巴克门口"
+      "5002": "一层US门口"
+      "5003": "一层NIKE门口"
+      "5004": "一楼阿迪，耐克南"
+      "5005": "一楼阿迪，耐克南"
+      "5006": "一层卡宾店铺门口"
+      "5007": "一层卡宾店铺内"
+      "5008": "一层必胜客旁"
+      "5009": "一层神汇数码铺门口"
+      "5010": "一层优衣库"
+      "5011": "二层汉堡王门口"
+      "5012": "二层万达百货门口"
+      "5013": "二层孩子王门口"
+      "5014": "二层孩子王店铺内"
+      "5015": "二楼以纯门口"
+      "5016": "二楼百安居门口"
+      "5017": "二楼百安居北侧仓库区"
+      "5018": "三层多伦多门口"
+      "5019": "三层宝贝王门口"
+      "5020": "三楼弥牛门口"
+      "5021": "三楼锅主角门口"
+      "5022": "三层大玩家店铺内"
+      "5023": "三层嬉湘记门口"
+      "5024": "三层万达影城门口"
+      "5025": "三层韩悦铺门口"
+      "5026": "三层万达影城店铺内"
+
