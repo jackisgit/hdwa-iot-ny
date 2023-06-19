@@ -1,0 +1,92 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.16.21.198:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.16.21.198:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.16.21.198:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.16.21.200:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.16.21.200:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.16.21.200:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.16.21.200:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj5101060270
+
+epc:
+  # 广场id
+  gcId: 5101060270
+  # 能源表id
+  buildingId: 5101060001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "3008,3009,3015,3011,3012,3010,3013,3014,3016,3017,3018"
+      "2F": "5022,2007,9008"
+      "3F": "5023,5026,5025"
+      "4F": "5024,1001,1002,1003,1004,1005,1006,5027"
+      "B1F": "4019,4020"
+    pointMap:
+      "5022": "百货2F"
+      "5023": "百货3F"
+      "5024": "百货4F"
+      "5026": "3F大歌星"
+      "5025": "3F8号电梯对面"
+      "1001": "4017商铺门口"
+      "1002": "4027商铺门口"
+      "1003": "4031商铺门口"
+      "1004": "4001-4081商铺门口"
+      "1005": "4060B-62A商铺门口"
+      "1006": "4F影院与步行街门口"
+      "5027": "4F万达影城"
+      "2007": "2F大玩家内"
+      "9008": "2F-大玩家2号点"
+      "3008": "1018门口"
+      "3009": "1楼5号门旁"
+      "3015": "1031-1032商铺门口"
+      "3011": "1楼优衣库商铺内"
+      "3012": "1076商铺门口"
+      "4019": "负一层院子里口"
+      "4020": "负一层院子里内"
+      "3010": "1楼小鹏汽车商铺内"
+      "3013": "1楼HM商铺内"
+      "3014": "1楼KKV商铺内"
+      "3016": "1楼10电梯前室"
+      "3017": "1051商铺门口"
+      "3018": "1033-1035门口"
+
