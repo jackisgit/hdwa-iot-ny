@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.15.7.229:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.15.7.229:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.15.7.229:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.15.10.240:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.15.10.240:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.15.10.240:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.15.10.240:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3101151320
+
+epc:
+  # 广场id
+  gcId: 3101151320
+  # 能源表id
+  buildingId: 3101150001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "2001,2002,2003,2004,2005,2011,2012,2013,2014,2015"
+      "2F": "2016,2017,2030,2031,2032,2033,2034,2035"
+      "3F": "2006,2007,2008,2009,2010,2036,2037,2038"
+    pointMap:
+      "2001": "一楼27#28# 货梯门口（距C门22米）"
+      "2002": "一楼小圆电梯厅"
+      "2003": "一楼115# 商铺门口（距D门24米）"
+      "2004": "一楼110# 商铺侧面（距B门23米）"
+      "2005": "一楼161# 商铺侧面（距A门23米）"
+      "2006": "三楼27#28# 货梯门口"
+      "2007": "三楼小圆电梯厅"
+      "2008": "三楼大圆电梯厅"
+      "2009": "三楼309#商铺门口"
+      "2010": "三楼302#商铺门口"
+      "2011": "一楼优衣库店内东侧"
+      "2012": "一楼优衣库店内西侧"
+      "2013": "一楼C&A店内东侧"
+      "2014": "一楼C&A店内西侧"
+      "2015": "一楼永乐家电"
+      "2016": "二楼永乐家电店内东侧"
+      "2017": "二楼永乐家电店内西侧"
+      "2030": "二楼大圆电梯厅"
+      "2031": "二楼小圆电梯厅"
+      "2032": "二楼27#28# 货梯门口"
+      "2033": "二楼新华书店内"
+      "2034": "二楼万达百货Lggogo旁"
+      "2035": "二楼万达百货vevomode旁"
+      "2036": "三楼万达百货KASD侧面"
+      "2037": "三楼青花椒门口中间"
+      "2038": "三楼尚一汤右侧过道"
+
