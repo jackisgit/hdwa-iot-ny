@@ -1,0 +1,90 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.11.80.65:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.11.80.65:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.11.80.65:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.11.80.85:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.11.80.85:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.11.80.85:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.11.80.85:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3611020000
+
+epc:
+  # 广场id
+  gcId: 3611020000
+  # 能源表id
+  buildingId: 3611000001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "8001,8002,8003,8004,8005,8006,8007,8008"
+      "2F": "8009,8010,8011,8012,8013,8014,8015,8016"
+      "3F": "8017,8018,8019,8020,8021,8022,8023,8024,8025"
+      "4F": "8026"
+    pointMap:
+      "8004": "JAKE&JANES之间"
+      "8005": "迪卡侬主力店"
+      "8006": "LACOSTE与xuege之间"
+      "8007": "MJ主力店之间"
+      "8008": "优衣库主力店"
+      "8009": "克徕帝与geamourpeage之间"
+      "8001": "源丁农场与过道之间"
+      "8010": "雅柔右边消防栓"
+      "8011": "宝贝王主力店内"
+      "8012": "oml与歌瑞尔之间"
+      "8013": "儿童集合店"
+      "8014": "七匹狼与利郎之间"
+      "8015": "玲珑小镇与以纯之间"
+      "8016": "杰之行主力店内"
+      "8017": "雅戈尔和肯德基之间"
+      "8018": "大玩家主力店内"
+      "8019": "赶蟹与观塘港歺厅之间"
+      "8002": "玛喜达与江湖烤肉之间"
+      "8020": "凡塔斯至印象小厨之间"
+      "8021": "苏宁电器主力店内"
+      "8022": "猪肚堡鸡与冰雪皇后之间"
+      "8023": "玛斯特健身主力店内"
+      "8024": "分米鸡与新疆羊肉串之间"
+      "8025": "大田寿司与小幸福之间"
+      "8026": "影城主力店内"
+      "8003": "SELECTED与APPLE之间"
+
