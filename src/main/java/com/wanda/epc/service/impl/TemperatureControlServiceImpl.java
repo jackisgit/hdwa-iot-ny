@@ -50,13 +50,13 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
     public List<TemperatureControlVo> getFloorData() {
         List<TemperatureControlVo> resultList = new ArrayList<>();
         String month = DateUtil.format(new Date(), "yyyyMM");
-        String startTime = DateUtil.format(DateUtil.beginOfDay(new Date()), "yyyy-MM-dd");
         String tableName = month.concat("_monthdata_").concat(buildingId);
+        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).build();
         for (Map.Entry<String, String> floor : temperatureControlProperties.getFloorMap().entrySet()) {
-            List<String> firstList = Arrays.asList(floor.getValue().split(","));
             TemperatureControlVo temperatureControlVo = new TemperatureControlVo();
             temperatureControlVo.setFloorName(floor.getKey());
-            temperatureControlVo.setDataSign(queryTemperature(firstList, startTime, tableName));
+            List<String> signList = Arrays.asList(floor.getValue().split(","));
+            temperatureControlVo.setDataSign(temperatureControlMapper.getData(controlDto, signList));
             resultList.add(temperatureControlVo);
         }
         return resultList;
@@ -95,9 +95,9 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         String tableName = month.concat("_monthdata_").concat(buildingId);
         TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).build();
         List<String> list = new ArrayList<>(temperatureControlProperties.getPointMap().keySet());
-        List<SignDataVo> temperatureData = temperatureControlMapper.getTemperatureData(controlDto, list);
+        List<SignDataVo> temperatureDataList = temperatureControlMapper.getTemperatureData(controlDto, list);
         for (String sign : list) {
-            SignDataVo signDataVo = temperatureData.stream().filter((data) -> Objects.equals(sign, data.getDataSign())).findAny().orElse(null);
+            SignDataVo signDataVo = temperatureDataList.stream().filter((data) -> Objects.equals(sign, data.getDataSign())).findAny().orElse(null);
             String localName = temperatureControlProperties.getPointMap().get(sign);
             if (Objects.nonNull(signDataVo)) {
                 TemperatureControlVo vo = new TemperatureControlVo();
@@ -151,9 +151,9 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         return temperatureControlMapper.getHourlyTemperature(controlDto, signList);
     }
 
-    private Double queryTemperature(List<String> list, String time, String tableName) {
-        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).startTime(time).build();
-        return temperatureControlMapper.getData(controlDto, list);
+    private Double queryTemperature(String tableName, List<String> signList) {
+        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).build();
+        return temperatureControlMapper.getData(controlDto, signList);
     }
 
 }
