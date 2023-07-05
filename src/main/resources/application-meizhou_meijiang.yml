@@ -1,0 +1,90 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.53.112.50:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.53.112.50:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.53.112.50:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.53.112.198:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.53.112.198:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.53.112.198:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.53.112.198:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj4414020040
+
+epc:
+  # 广场id
+  gcId: 4414020040
+  # 能源表id
+  buildingId: 4414000001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "6001,6002,6003,6004,6005"
+      "2F": "6009,6010,6011,6012,6013"
+      "3F": "6015,6016,6017,6018,6019"
+      "4F": "6020,6021,6022,6023,6024"
+      "[一层优衣库店铺内]": "6006"
+      "[一层水云间店铺内]": "6007"
+      "[二层大玩家店铺内]": "6014"
+      "[三层万达宝贝王内]": "6008"
+      "[四层影城大厅]": "6025"
+      "[四层影城走道]": "6026"
+    pointMap:
+      "6001": "一层KFC门口"
+      "6002": "一层1008门口"
+      "6003": "一层1019门口"
+      "6004": "一层1035门口"
+      "6005": "一层必胜客门口"
+      "6009": "二层2062门口"
+      "6010": "二层2059门口"
+      "6011": "二层2055店铺门口"
+      "6012": "二层2037门口"
+      "6013": "二层2033门口"
+      "6015": "三层3002门口"
+      "6016": "三层万达宝贝王早教门口"
+      "6017": "三层3051店铺门口"
+      "6018": "三层3022店铺门口"
+      "6019": "三层3030店铺门口"
+      "6020": "四层4032门口"
+      "6021": "四层4035店铺门口"
+      "6022": "四层4029门口"
+      "6023": "四层4018门口"
+      "6024": "四层4021门口"
+
