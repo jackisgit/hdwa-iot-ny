@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: taizhou_jingkai
+    active: wuxi_yixing
 
 # web访问端口号  约定：8088
 server:
@@ -29,3 +29,6 @@ authorization: 9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.
 power:
   tableSuffix: e1_t0
 #  tableSuffix: e1_t1
+
+full-sync:
+  cron: 15 0/4 * * * ?
