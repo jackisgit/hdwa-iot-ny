@@ -85,7 +85,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         }
         Map<String, BigDecimal> rateMap = new HashMap<>();
         if (!CollectionUtils.isEmpty(ratedData)) {
-            rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue));
+            rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue, (key1, key2) -> key1));
         }
         // 日能耗定额
         BigDecimal dayQuota = Objects.isNull(rateMap.get(dtf.format(nowDateTime))) ? new BigDecimal(0) : rateMap.get(dtf.format(nowDateTime));
