@@ -1,0 +1,97 @@
+# spring配置
+spring:
+  redis:
+    host: 10.12.78.110
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://10.12.78.110:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  energy:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.12.78.110:3306/energy?useUnicode=true&characterEncoding=utf-8&mysqlEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: wanda@1234
+
+# 配置能源接口
+queryRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3201130020
+
+epc:
+  # 广场id
+  gcId: 3201130020
+
+power:
+  url: http://10.12.78.150:8000/action.ashx?action=GetEnergyAnalyseLineChart
+  formData: "{ \"particle\":0, \"Unit\":\"0\", \"MinutesNum\":\"10\", \"StartTime\":\"\", \"EndTime\":\"\", \"ObjectId\":1, \"ObjectChildren\":[ 2 ], \"ObjType\":1, \"ItemCode\":\"01000\", \"QueryType\":1, \"IsDevice\":0, \"IsDetail\":0 }"
+  cookie: ASP.NET_SessionId=5qc5uyupxnqcgekucjwqje5k; XLWDM=4; islogin=1; userid=XLWDM; isMpop=True; usergroupid=4
+
+temperature:
+  control:
+    url: http://10.12.78.150:4567/?wsdl
+    formData: "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"> <SOAP-ENV:Body><ns:ser-GetRealData xmlns:ns=\"urn:ser_login\"> <json>#{pointParam}</json></ns:ser-GetRealData> </SOAP-ENV:Body> </SOAP-ENV:Envelope>"
+    floorMap:
+      "1F": "18,10,142132000;18,10,142134000;18,10,142136000;18,10,142138000;18,10,142140000;18,10,162166000;18,10,162168000;18,10,162170000;18,10,162172000;18,10,162174000;18,10,162176000;18,10,162178000;18,10,162180000;18,10,162182000"
+      "2F": "18,10,162196000;18,10,142144000;18,10,142146000;18,10,142148000;18,10,142150000;18,10,142152000;18,10,162184000;18,10,162186000;18,10,162188000;18,10,162190000;18,10,162192000"
+      "3F": "18,10,142156000;18,10,142158000;18,10,142160000;18,10,142162000;18,10,142164000;18,10,162198000;18,10,162200000;18,10,162202000;18,10,162204000;18,10,162206000"
+      "[苏宁]": "18,10,142154000"
+      "[宝贝王早教]": "18,10,162194000"
+      "[宝贝王]": "18,10,142142000"
+      "[大玩家]": "18,10,162208000"
+      "[影城]": "18,10,162210000"
+    pointMap:
+      "[18,10,142132000]": "1073/1075A"
+      "[18,10,142134000]": "1077-1078"
+      "[18,10,142136000]": "1061"
+      "[18,10,142138000]": "1080-1081"
+      "[18,10,142140000]": "1050"
+      "[18,10,162196000]": "2090-2091"
+      "[18,10,142144000]": "2062-2063"
+      "[18,10,142146000]": "2078"
+      "[18,10,142148000]": "2051-2052"
+      "[18,10,142150000]": "2083-2085"
+      "[18,10,142152000]": "2036-2037"
+      "[18,10,142156000]": "3053B"
+      "[18,10,142158000]": "3055A-3055B"
+      "[18,10,142160000]": "3057"
+      "[18,10,142162000]": "3027-3028"
+      "[18,10,142164000]": "苏宁消火栓"
+      "[18,10,162166000]": "1096"
+      "[18,10,162168000]": "1009-1010A"
+      "[18,10,162170000]": "1102A-1102B"
+      "[18,10,162172000]": "MYSTYLE"
+      "[18,10,162174000]": "1028B-1028A"
+      "[18,10,162176000]": "1021-1022"
+      "[18,10,162178000]": "优衣库"
+      "[18,10,162180000]": "1091-1092"
+      "[18,10,162182000]": "迪卡龙"
+      "[18,10,162184000]": "2026-2027"
+      "[18,10,162186000]": "2096-2097"
+      "[18,10,162188000]": "2103A-2103B"
+      "[18,10,162190000]": "2009-2010"
+      "[18,10,162192000]": "2002"
+      "[18,10,162198000]": "3020B-3021A"
+      "[18,10,162200000]": "3068A-3068B"
+      "[18,10,162202000]": "3076-3077"
+      "[18,10,162204000]": "3007A-3007B"
+      "[18,10,162206000]": "3080"
+

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wanda.epc.mapper.energy.EnergyTemperatureMapper">
+
+    <select id="selectList" resultType="com.wanda.epc.entity.energy.EnergyTemperature">
+        select
+            `id`,
+            `floor`,
+            `time`,
+            `sign_data` signData
+        from
+            `energy_temperature`
+        where
+            floor = #{floor}
+            and time &gt;= #{time}
+        order by `time`
+    </select>
+
+</mapper>

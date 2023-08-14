@@ -61,4 +61,5 @@ public class EnergyDataSourceConfig {
         mybatisSqlInterceptor.setProperties(properties);
         return mybatisSqlInterceptor;
     }
+
 }

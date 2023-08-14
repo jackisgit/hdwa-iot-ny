@@ -20,4 +20,5 @@ public class SignDataVo {
     private String dataSign;
 
     private double data;
+
 }

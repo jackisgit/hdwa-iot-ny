@@ -20,6 +20,10 @@ import java.util.Map;
 @Data
 public class TemperatureControlProperties {
 
+    private String url;
+
+    private String formData;
+
     private Map<String, String> floorMap;
 
     private Map<String, String> pointMap;

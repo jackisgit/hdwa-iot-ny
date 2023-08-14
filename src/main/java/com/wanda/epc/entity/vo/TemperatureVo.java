@@ -36,4 +36,5 @@ public class TemperatureVo implements Serializable {
     private Date creatTime;
 
     private Date updateTime;
+
 }

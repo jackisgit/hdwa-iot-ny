@@ -15,4 +15,5 @@ public class HourlyTemperatureVo {
     private String time;
 
     private Double signData;
+
 }

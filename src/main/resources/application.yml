@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: wuxi_yixing
+    active: nanjing_xianlinmao
 
 # web访问端口号  约定：8088
 server:
@@ -24,11 +24,6 @@ epc:
 beanName: sideServiceDevice
 
 authorization: 9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5
-
-# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
-power:
-  tableSuffix: e1_t0
-#  tableSuffix: e1_t1
 
 full-sync:
   cron: 15 0/4 * * * ?

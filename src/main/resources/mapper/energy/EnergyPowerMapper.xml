@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wanda.epc.mapper.energy.EnergyPowerMapper">
+
+    <select id="selectList" resultType="com.wanda.epc.entity.energy.EnergyPower">
+        select
+            `id`,
+            `tm`,
+            `val`
+        from
+            `energy_power`
+        where
+            tm between #{startTime} and #{endTime}
+        order by `tm`
+    </select>
+
+</mapper>
