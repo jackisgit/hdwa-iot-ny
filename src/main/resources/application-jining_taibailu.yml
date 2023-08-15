@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.79.16.41:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.79.16.41:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.79.16.41:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.79.16.198:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.79.16.198:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.79.16.198:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.79.16.198:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj3708110130
+
+epc:
+  # 广场id
+  gcId: 3708110130
+  # 能源表id
+  buildingId: 3708011001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "8001,8002,8005,8006,8007,8008,8021,8022"
+      "2F": "8012,8013,8023,8024"
+      "3F": "8014,8015,8016,8017,8018,8019,8020,8025"
+      "[一层HM内进门处]": "8003"
+      "[一层HM内里侧]": "8004"
+      "[一层UNNIQLO内里侧]": "8009"
+      "[二层宝贝王乐园内南侧]": "8010"
+      "[二层大玩家内东侧]": "8011"
+      "[四层影城售票厅]": "8026"
+    pointMap:
+      "8001": "一层1001门外"
+      "8002": "一层1007门外"
+      "8005": "一层中间1015门外"
+      "8006": "一层1020门外"
+      "8007": "一层1022门外"
+      "8008": "一层UNIQLO进门处"
+      "8012": "2层2001外"
+      "8013": "二层宝贝王乐园外"
+      "8014": "三层3002门外"
+      "8015": "三层3004门外"
+      "8016": "三层KTV门外"
+      "8017": "三层3001门外"
+      "8018": "三层3010门外"
+      "8019": "三层3012门外"
+      "8020": "三层3018门外"
+      "8021": "一层中庭百货入口"
+      "8022": "一层东庭百货入口"
+      "8023": "二层宝贝王乐园与百货入口"
+      "8024": "二层东庭百货入口"
+      "8025": "三层东庭百货入口"
+
