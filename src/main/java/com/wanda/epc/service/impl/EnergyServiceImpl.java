@@ -1,14 +1,13 @@
 package com.wanda.epc.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.wanda.epc.common.TemperatureControlProperties;
-import com.wanda.epc.common.constant.SideConstant;
 import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.energy.EnergyPower;
 import com.wanda.epc.entity.energy.EnergyTemperature;
@@ -44,7 +43,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * <p>
@@ -92,10 +90,11 @@ public class EnergyServiceImpl implements IEnergyService {
     private String authorization;
 
     @Override
-    public List<TwentyFourPowerVo> queryTwentyFourPower() {
+    public List<TwentyFourPowerVo> queryTwentyFourPower(LocalDate nowDate) {
         List<TwentyFourPowerVo> result = new ArrayList<>();
         try {
-            String dateStr = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            LocalDate localDate = Objects.isNull(nowDate) ? LocalDate.now() : nowDate;
+            String dateStr = localDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             JSONObject formData = JSONUtil.parseObj(powerFormData);
             formData.set("StartTime", dateStr);
             formData.set("EndTime", dateStr);
@@ -105,10 +104,12 @@ public class EnergyServiceImpl implements IEnergyService {
             JSONArray orderList = responseObject.getJSONArray("OrderLst");
             for (int i = 0; i < orderList.size(); i++) {
                 JSONObject obj = JSONUtil.parseObj(orderList.get(i));
-                TwentyFourPowerVo vo = new TwentyFourPowerVo();
-                vo.setPowerValue(obj.getBigDecimal("Val"));
-                vo.setTimeFrom(obj.getStr("Tm"));
-                result.add(vo);
+                if (BigDecimal.ZERO.compareTo(obj.getBigDecimal("Val")) < 0) {
+                    TwentyFourPowerVo vo = new TwentyFourPowerVo();
+                    vo.setPowerValue(obj.getBigDecimal("Val"));
+                    vo.setTimeFrom(obj.getStr("Tm"));
+                    result.add(vo);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -151,7 +152,7 @@ public class EnergyServiceImpl implements IEnergyService {
                 if (count != 0) {
                     TemperatureControlVo vo = new TemperatureControlVo();
                     vo.setFloorName(entry.getKey());
-                    vo.setDataSign(values.divide(new BigDecimal(count), 2, RoundingMode.HALF_UP).doubleValue());
+                    vo.setDataSign(values.divide(new BigDecimal(count), 2, RoundingMode.HALF_UP));
                     result.add(vo);
                 }
             }
@@ -184,8 +185,8 @@ public class EnergyServiceImpl implements IEnergyService {
                 BigDecimal value = dataMap.get(entry.getKey());
                 if (value != null) {
                     TemperatureControlVo vo = new TemperatureControlVo();
-                    vo.setFloorName(entry.getValue());
-                    vo.setDataSign(value.setScale(2, RoundingMode.HALF_UP).doubleValue());
+                    vo.setLocation(entry.getValue());
+                    vo.setDataSign(value.setScale(2, RoundingMode.HALF_UP));
                     result.add(vo);
                 }
             }
@@ -198,7 +199,9 @@ public class EnergyServiceImpl implements IEnergyService {
     @Override
     public List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest) {
         List<HourlyTemperatureVo> result = new ArrayList<>();
-        List<EnergyTemperature> temperatureList = energyTemperatureMapper.selectList(hourlyTemperatureRequest.getFloor(), LocalDateTime.now().with(LocalTime.MIN));
+        LocalDateTime endTime = LocalDateTime.now();
+        LocalDateTime startTime = endTime.with(LocalTime.MIN);
+        List<EnergyTemperature> temperatureList = energyTemperatureMapper.selectList(hourlyTemperatureRequest.getFloor(), startTime, endTime);
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         temperatureList.forEach(temperature -> {
             HourlyTemperatureVo vo = new HourlyTemperatureVo();
@@ -212,7 +215,7 @@ public class EnergyServiceImpl implements IEnergyService {
     @Override
     public EnergyStatisticalVo getEnergyStatistical() {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
-        LocalDateTime nowDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
+        LocalDateTime todayDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
         // 当月每日能耗定额
         Map<String, Object> ratedDataParamMap = new HashMap<>();
@@ -225,7 +228,7 @@ public class EnergyServiceImpl implements IEnergyService {
             BigDecimal defaultValue = new BigDecimal(0);
             return EnergyStatisticalVo.builder().actualUsageList(new ArrayList<>())
                     .dayUsage(defaultValue).monthUsage(defaultValue).yearUsage(defaultValue)
-                    .day(defaultValue).month(defaultValue).year(defaultValue).lastYear(defaultValue)
+                    .day(defaultValue).month(defaultValue).year(defaultValue)
                     .dayQuota(defaultValue).monthQuota(defaultValue).yearQuota(defaultValue)
                     .build();
         }
@@ -234,7 +237,7 @@ public class EnergyServiceImpl implements IEnergyService {
             rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue, (key1, key2) -> key1));
         }
         // 日能耗定额
-        BigDecimal dayQuota = Objects.isNull(rateMap.get(dtf.format(nowDateTime))) ? new BigDecimal(0) : rateMap.get(dtf.format(nowDateTime));
+        BigDecimal dayQuota = Objects.isNull(rateMap.get(dtf.format(todayDateTime))) ? new BigDecimal(0) : rateMap.get(dtf.format(todayDateTime));
         // 月能耗定额
         BigDecimal monthQuota = new BigDecimal(0);
         for (RatedData data : ratedData) {
@@ -253,15 +256,15 @@ public class EnergyServiceImpl implements IEnergyService {
         LocalDateTime endTime = LocalDateTime.now();
         List<EnergyPower> powerList = energyPowerMapper.selectList(LocalDateTime.of(endTime.getYear(), 1, 1, 0, 0), endTime);
         // 日实际能耗
-        BigDecimal day = powerList.stream().filter(power -> power.getTm().compareTo(nowDateTime) >= 0).map(EnergyPower::getVal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal day = powerList.stream().filter(power -> power.getTm().compareTo(todayDateTime) >= 0).map(EnergyPower::getVal).reduce(BigDecimal.ZERO, BigDecimal::add);
         // 月实际能耗
         BigDecimal month = new BigDecimal(0);
         List<TwentyFourPowerVo> actualUsageList = new ArrayList<>();
         DateTimeFormatter dtf1 = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        LocalDateTime dateTime = LocalDateTime.of(endTime.getYear(), endTime.getMonth().getValue(), 1, 0, 0);
-        long daysBetween = ChronoUnit.DAYS.between(dateTime, endTime);
+        LocalDateTime monthDateTime = LocalDateTime.of(endTime.getYear(), endTime.getMonth().getValue(), 1, 0, 0);
+        long daysBetween = ChronoUnit.DAYS.between(monthDateTime, endTime);
         for (int i = 0; i <= daysBetween; i++) {
-            LocalDateTime date = dateTime.plusDays(i);
+            LocalDateTime date = monthDateTime.plusDays(i);
             TwentyFourPowerVo vo = new TwentyFourPowerVo();
             vo.setTimeFrom(dtf1.format(date));
             vo.setRatedValue(rateMap.get(dtf.format(date)));
@@ -287,6 +290,61 @@ public class EnergyServiceImpl implements IEnergyService {
                 .dayUsage(dayUsage).monthUsage(monthUsage).yearUsage(yearUsage)
                 .day(day).month(month).year(year)
                 .build();
+    }
+
+    @Override
+    public Map<String, BigDecimal> getPowerMap(LocalDateTime nowDateTime) {
+        Map<String, BigDecimal> result = new HashMap<>();
+        LocalDateTime yearStartTime = LocalDateTime.of(nowDateTime.getYear(), 1, 1, 0, 0);
+        List<EnergyPower> powerList = energyPowerMapper.selectList(yearStartTime, nowDateTime);
+        // 日实际能耗
+        LocalDateTime dayStartTime = nowDateTime.with(LocalTime.MIN);
+        BigDecimal dayPower = powerList.stream().filter(power -> power.getTm().compareTo(dayStartTime) >= 0 && power.getTm().compareTo(nowDateTime) <= 0).map(EnergyPower::getVal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        // 月实际能耗
+        LocalDateTime monthStartTime = LocalDateTime.of(nowDateTime.getYear(), nowDateTime.getMonth().getValue(), 1, 0, 0);
+        BigDecimal monthPower = powerList.stream().filter(power -> power.getTm().compareTo(monthStartTime) >= 0 && power.getTm().compareTo(nowDateTime) <= 0).map(EnergyPower::getVal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        // 年实际能耗
+        BigDecimal yearPower = powerList.stream().map(EnergyPower::getVal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        log.info("日实际能耗：{}，月实际能耗：{}，年实际能耗：{}", dayPower, monthPower, yearPower);
+        result.put("dayPower", dayPower);
+        result.put("monthPower", monthPower);
+        result.put("yearPower", yearPower);
+        return result;
+    }
+
+    @Override
+    public void syncPower(LocalDateTime nowDateTime) {
+        LocalDateTime localDateTime = Objects.isNull(nowDateTime) ? LocalDateTime.now() : nowDateTime;
+        List<TwentyFourPowerVo> powerVoList = this.queryTwentyFourPower(localDateTime.toLocalDate());
+        if (CollectionUtil.isNotEmpty(powerVoList)) {
+            LocalDateTime startTime = localDateTime.with(LocalTime.MIN);
+            List<EnergyPower> energyPowerList = energyPowerMapper.selectList(startTime, localDateTime);
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            List<EnergyPower> addList = powerVoList.stream()
+                    .filter(obj -> energyPowerList.stream().noneMatch(other -> Objects.equals(dtf.format(other.getTm()), obj.getTimeFrom())))
+                    .map(obj -> new EnergyPower(LocalDateTime.parse(obj.getTimeFrom(), dtf), obj.getPowerValue()))
+                    .collect(Collectors.toList());
+            if (CollectionUtil.isNotEmpty(addList)) {
+                energyPowerMapper.batchInsert(addList);
+            }
+        }
+    }
+
+    @Override
+    public void syncFloorTemperature() {
+        List<TemperatureControlVo> floorDataList = queryFloorData();
+        if (CollectionUtil.isNotEmpty(floorDataList)) {
+            LocalDateTime nowDateTime = LocalDateTime.now();
+            List<EnergyTemperature> addList = new ArrayList<>();
+            for (TemperatureControlVo vo : floorDataList) {
+                EnergyTemperature temperature = new EnergyTemperature();
+                temperature.setFloor(vo.getFloorName());
+                temperature.setTime(nowDateTime);
+                temperature.setSignData(vo.getDataSign());
+                addList.add(temperature);
+            }
+            energyTemperatureMapper.batchInsert(addList);
+        }
     }
 
 }

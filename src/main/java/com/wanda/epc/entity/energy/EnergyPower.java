@@ -25,4 +25,12 @@ public class EnergyPower implements Serializable {
 
     private LocalDateTime createTime;
 
+    public EnergyPower() {
+    }
+
+    public EnergyPower(LocalDateTime tm, BigDecimal val) {
+        this.tm = tm;
+        this.val = val;
+    }
+
 }

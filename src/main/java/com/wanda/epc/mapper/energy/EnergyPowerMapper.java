@@ -20,4 +20,6 @@ public interface EnergyPowerMapper {
 
     List<EnergyPower> selectList(@Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime);
 
+    void batchInsert(List<EnergyPower> energyPowers);
+
 }

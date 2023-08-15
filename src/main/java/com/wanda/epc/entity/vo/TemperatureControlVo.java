@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 /**
  * @program: side-collect-service
  * @description: 楼层数据响应对象
@@ -19,7 +21,7 @@ public class TemperatureControlVo {
 
     private String floorName;
 
-    private Double dataSign;
+    private BigDecimal dataSign;
 
     private int time;
 

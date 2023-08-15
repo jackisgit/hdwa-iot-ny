@@ -11,9 +11,19 @@
         from
             `energy_temperature`
         where
-            floor = #{floor}
-            and time &gt;= #{time}
+            `time` between #{startTime} and #{endTime}
+            <if test="floor != null and floor != ''">
+                and floor = #{floor}
+            </if>
         order by `time`
     </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into energy_temperature (floor, `time`, sign_data)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.floor}, #{item.time}, #{item.signData})
+        </foreach>
+    </insert>
 
 </mapper>

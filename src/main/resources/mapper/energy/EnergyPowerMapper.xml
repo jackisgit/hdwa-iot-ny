@@ -14,4 +14,12 @@
         order by `tm`
     </select>
 
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into energy_power (tm, val)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.tm}, #{item.val})
+        </foreach>
+    </insert>
+
 </mapper>

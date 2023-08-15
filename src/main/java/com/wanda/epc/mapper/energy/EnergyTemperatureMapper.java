@@ -18,6 +18,8 @@ import java.util.List;
 @Mapper
 public interface EnergyTemperatureMapper {
 
-    List<EnergyTemperature> selectList(@Param("floor") String floor, @Param("time") LocalDateTime time);
+    List<EnergyTemperature> selectList(@Param("floor") String floor, @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime);
+
+    void batchInsert(List<EnergyTemperature> energyTemperatures);
 
 }

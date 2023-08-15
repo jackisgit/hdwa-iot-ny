@@ -1,11 +1,20 @@
 package com.wanda.epc.device;
 
+import com.alibaba.fastjson.JSON;
 import com.wanda.epc.param.DeviceMessage;
 import com.wanda.epc.service.IEnergyService;
+import com.wanda.epc.util.ConvertUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 /**
  * @author LianYanFei
@@ -19,7 +28,7 @@ import org.springframework.stereotype.Service;
 public class SideServiceDevice extends BaseDevice {
 
     @Autowired
-    private IEnergyService energyStatisticalService;
+    private IEnergyService energyService;
 
     @Value("${wd.projectId}")
     private String projectId;
@@ -37,37 +46,38 @@ public class SideServiceDevice extends BaseDevice {
 
     @Override
     public boolean processData() throws Exception {
-//        log.info("=====================开始进行能耗采集=====================");
-//        Set<String> keys = redisUtil.scan(this.projectId + "." + this.gatewayId + ".*");
-//        if (!CollectionUtils.isEmpty(keys)) {
-//            LocalDate nowDate = LocalDate.now();
-//            for (String key : keys) {
-//                DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
-//                if (dm == null) {
-//                    continue;
-//                }
-//                if (Objects.equals(dm.getOutParamId(), "EMCU_DailyAccE")) {
-//                    BigDecimal day = energyStatisticalService.getDay(nowDate);
-//                    log.info("=========日能耗：{}", day);
-//                    dm.setValue(String.valueOf(day));
-//                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
-//                    sendMessage(dm);
-//                } else if (Objects.equals(dm.getOutParamId(), "EMCU_MonthlyAccE")) {
-//                    BigDecimal month = energyStatisticalService.getMonth(nowDate.getYear(), nowDate.getMonth().getValue());
-//                    log.info("=========月能耗：{}", month);
-//                    dm.setValue(String.valueOf(month));
-//                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
-//                    sendMessage(dm);
-//                } else if (Objects.equals(dm.getOutParamId(), "EMCU_YearlyAccE")) {
-//                    BigDecimal year = energyStatisticalService.getYear(nowDate.getYear());
-//                    log.info("=========年能耗：{}", year);
-//                    dm.setValue(String.valueOf(year));
-//                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
-//                    sendMessage(dm);
-//                }
-//            }
-//        }
-//        log.info("=====================能耗采集完成=====================");
+        log.info("=====================开始进行能耗采集=====================");
+        energyService.syncPower(null);
+        Set<String> keys = redisUtil.scan(this.projectId + "." + this.gatewayId + ".*");
+        if (!CollectionUtils.isEmpty(keys)) {
+            Map<String, BigDecimal> powerMap = energyService.getPowerMap(LocalDateTime.now());
+            for (String key : keys) {
+                DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
+                if (dm == null) {
+                    continue;
+                }
+                if (Objects.equals(dm.getOutParamId(), "EMCU_DailyAccE")) {
+                    BigDecimal dayPower = powerMap.get("dayPower");
+                    log.info("=========日能耗：{}", dayPower);
+                    dm.setValue(String.valueOf(dayPower));
+                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
+                    sendMessage(dm);
+                } else if (Objects.equals(dm.getOutParamId(), "EMCU_MonthlyAccE")) {
+                    BigDecimal monthPower = powerMap.get("monthPower");
+                    log.info("=========月能耗：{}", monthPower);
+                    dm.setValue(String.valueOf(monthPower));
+                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
+                    sendMessage(dm);
+                } else if (Objects.equals(dm.getOutParamId(), "EMCU_YearlyAccE")) {
+                    BigDecimal yearPower = powerMap.get("monthPower");
+                    log.info("=========年能耗：{}", yearPower);
+                    dm.setValue(String.valueOf(yearPower));
+                    dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
+                    sendMessage(dm);
+                }
+            }
+        }
+        log.info("=====================能耗采集完成=====================");
         return true;
     }
 

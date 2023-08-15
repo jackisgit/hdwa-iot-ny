@@ -36,7 +36,7 @@ public class EnergyController {
     @ApiOperation("24小时功率")
     @PostMapping("/power/queryTwentyFourPower")
     public Result<List<TwentyFourPowerVo>> queryTwentyFourPower() {
-        return Result.data(energyService.queryTwentyFourPower());
+        return Result.data(energyService.queryTwentyFourPower(null));
     }
 
     @ApiOperation("楼层均温")

@@ -6,7 +6,11 @@ import com.wanda.epc.entity.vo.HourlyTemperatureVo;
 import com.wanda.epc.entity.vo.TemperatureControlVo;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -18,7 +22,7 @@ import java.util.List;
  */
 public interface IEnergyService {
 
-    List<TwentyFourPowerVo> queryTwentyFourPower();
+    List<TwentyFourPowerVo> queryTwentyFourPower(LocalDate nowDate);
 
     List<TemperatureControlVo> queryFloorData();
 
@@ -27,5 +31,11 @@ public interface IEnergyService {
     List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest);
 
     EnergyStatisticalVo getEnergyStatistical();
+
+    Map<String, BigDecimal> getPowerMap(LocalDateTime nowDateTime);
+
+    void syncPower(LocalDateTime nowDateTime);
+
+    void syncFloorTemperature();
 
 }
