@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.54.7.153:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.54.7.153:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.54.7.153:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.54.7.131:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.54.7.131:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.54.7.131:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.54.7.131:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj4101020100
+
+epc:
+  # 广场id
+  gcId: 4101020100
+  # 能源表id
+  buildingId: 4101020001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "9007,9008,9015,9011,9014,9021"
+      "2F": "9017,9020,9024,9018,9019,9025,9022"
+      "3F": "9001,9006,9023,9003,9004,9009"
+      "[2F奥特曼]": "9016"
+      "[1F优衣库店内]": "9012"
+      "[1FFLLA店内]": "9010"
+      "[1FUR店内]": "9013"
+      "[3F华都酒店]": "9002"
+      "[影院大堂]": "9026"
+      "[大玩家]": "9005"
+    pointMap:
+      "9017": "2F西西弗书店"
+      "9020": "2FDR"
+      "9024": "2F好特卖"
+      "9007": "1F酷动门前"
+      "9008": "1F东圆弧"
+      "9015": "1FMD前公区"
+      "9011": "1FSPRIT前公区"
+      "9014": "1F西圆弧"
+      "9001": "3F白石的深夜食堂前公区"
+      "9006": "3F炉小哥"
+      "9018": "2F木九十门前"
+      "9019": "2F太平鸟男装"
+      "9025": "2F10A通道口"
+      "9021": "1F百货联通口"
+      "9022": "2F百货东通道"
+      "9023": "3层百货联通口"
+      "9003": "3F米村拌饭"
+      "9004": "3F韩宫宴"
+      "9009": "3F眷茶"
+
