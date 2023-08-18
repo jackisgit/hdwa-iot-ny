@@ -1,0 +1,89 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.3.48.249:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.3.48.249:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.3.48.249:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.3.48.203:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.3.48.203:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.3.48.203:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.3.48.203:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj2308030000
+
+epc:
+  # 广场id
+  gcId: 2308030000
+  # 能源表id
+  buildingId: 2308010001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "9001,9002,9003,9004,9005,9006,9007,9008"
+      "2F": "9015,9019,9020,9023,9026"
+      "3F": "9010,9011,9012,9014,9017,9024"
+      "[1F苏宁店铺内]": "9009"
+      "[3F健身店铺内]": "9013"
+      "[3FVR主题乐园店铺内]": "9016"
+      "[2F宝贝王内]": "9018"
+      "[2F滔博体育店铺内]": "9021"
+      "[4F万达影城]": "9025"
+      "[2F大玩家内]": "9022"
+    pointMap:
+      "9001": "1F-百货-C店铺内"
+      "9002": "1F-百货-D店铺内"
+      "9003": "1F1023店铺门外"
+      "9004": "1F1029店铺门外"
+      "9005": "1F1003店铺门外"
+      "9006": "1F-百货-B店铺内"
+      "9007": "1F1009店铺门外"
+      "9008": "1F1012B,1013店铺门外"
+      "9010": "3F3006店铺门外"
+      "9011": "3F3037店铺门外"
+      "9012": "3F3035店铺门外"
+      "9014": "3F3030A，3030B店铺门外"
+      "9015": "2F2061门外"
+      "9017": "3023店铺门外"
+      "9019": "2F2057店铺门外"
+      "9020": "2F2060B店铺门外"
+      "9024": "3F凯迪帕克海洋区"
+      "9023": "2F2068店铺门外"
+      "9026": "2F宝贝王门前"
+
