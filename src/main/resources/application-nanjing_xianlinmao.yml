@@ -41,8 +41,8 @@ epc:
   gcId: 3201130020
 
 power:
-  url: http://10.12.78.150:8000/action.ashx?action=GetEnergyAnalyseLineChart
-  formData: "{ \"particle\":0, \"Unit\":\"0\", \"MinutesNum\":\"10\", \"StartTime\":\"\", \"EndTime\":\"\", \"ObjectId\":1, \"ObjectChildren\":[ 2 ], \"ObjType\":1, \"ItemCode\":\"01000\", \"QueryType\":1, \"IsDevice\":0, \"IsDetail\":0 }"
+  url: http://10.12.78.150:8000/action.ashx?action=GetRelationChartByItemCode
+  formData: "{\"ItemCode1\":\"N1000\",\"ItemCode\":\"01000\",\"ClassId\":2,\"ClassId1\":2,\"SampleType\":16,\"Starttime\":\"\",\"Endtime\":\"\",\"Unit\":\"UnitHour\",\"DCode\":\"D09\",\"MCode\":\"M059\"}"
   cookie: ASP.NET_SessionId=5qc5uyupxnqcgekucjwqje5k; XLWDM=4; islogin=1; userid=XLWDM; isMpop=True; usergroupid=4
 
 temperature:

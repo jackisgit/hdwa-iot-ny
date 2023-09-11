@@ -34,7 +34,7 @@ public class CommonTask {
      * @throws Exception
      */
     @Scheduled(cron = "${task.power}")
-    public boolean processData() throws Exception {
+    public boolean processData() {
         return sideServiceDevice.processData();
     }
 
@@ -44,7 +44,7 @@ public class CommonTask {
      * @throws Exception
      */
     @Scheduled(cron = "${task.temperature}")
-    public void processData2() throws Exception {
+    public void processData2() {
         temperatureHandler.processData();
     }
 

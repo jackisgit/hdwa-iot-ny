@@ -1,20 +1,16 @@
 package com.wanda.epc.utils;
 
 
-import cn.hutool.json.JSONArray;
-import cn.hutool.json.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
-import org.w3c.dom.Document;
-import org.w3c.dom.Node;
-import org.xml.sax.InputSource;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Component
 public class HTTPClient {
@@ -32,7 +28,7 @@ public class HTTPClient {
             connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
             connection.setDoOutput(true);
             try (OutputStream os = connection.getOutputStream()) {
-                byte[] input = formData.getBytes("utf-8");
+                byte[] input = formData.getBytes(StandardCharsets.UTF_8);
                 os.write(input, 0, input.length);
             }
             int responseCode = connection.getResponseCode();

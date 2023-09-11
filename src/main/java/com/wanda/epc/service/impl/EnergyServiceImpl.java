@@ -96,19 +96,29 @@ public class EnergyServiceImpl implements IEnergyService {
             LocalDate localDate = Objects.isNull(nowDate) ? LocalDate.now() : nowDate;
             String dateStr = localDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
             JSONObject formData = JSONUtil.parseObj(powerFormData);
-            formData.set("StartTime", dateStr);
-            formData.set("EndTime", dateStr);
+            formData.set("Starttime", dateStr);
+            formData.set("Endtime", dateStr);
             String encodedData = URLEncoder.encode("inputs", "UTF-8") + "=" + URLEncoder.encode(formData.toString(), "UTF-8");
             String response = httpClient.sendPost(powerUrl, encodedData, powerCookie);
             JSONObject responseObject = new JSONObject(response);
-            JSONArray orderList = responseObject.getJSONArray("OrderLst");
-            for (int i = 0; i < orderList.size(); i++) {
-                JSONObject obj = JSONUtil.parseObj(orderList.get(i));
-                if (BigDecimal.ZERO.compareTo(obj.getBigDecimal("Val")) < 0) {
-                    TwentyFourPowerVo vo = new TwentyFourPowerVo();
-                    vo.setPowerValue(obj.getBigDecimal("Val"));
-                    vo.setTimeFrom(obj.getStr("Tm"));
-                    result.add(vo);
+            JSONArray seriesArray = responseObject.getJSONObject("Charts").getJSONArray("series");
+            for (Object seriesObj : seriesArray) {
+                JSONObject series = (JSONObject) seriesObj;
+                String name = series.getStr("name");
+                if ("总能耗".equals(name)) {
+                    JSONArray dataArr = series.getJSONArray("data");
+                    LocalDateTime localDateTime = LocalDateTime.of(localDate, LocalTime.MIN);
+                    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                    for (int i = 0; i < dataArr.size(); i++) {
+                        BigDecimal powerValue = new BigDecimal(dataArr.get(i).toString());
+                        if (powerValue.compareTo(BigDecimal.ZERO) > 0) {
+                            TwentyFourPowerVo vo = new TwentyFourPowerVo();
+                            vo.setPowerValue(powerValue);
+                            LocalDateTime timeFrom = localDateTime.plusHours((i + 1));
+                            vo.setTimeFrom(dtf.format(timeFrom));
+                            result.add(vo);
+                        }
+                    }
                 }
             }
         } catch (IOException e) {

@@ -45,7 +45,7 @@ public class SideServiceDevice extends BaseDevice {
     }
 
     @Override
-    public boolean processData() throws Exception {
+    public boolean processData() {
         log.info("=====================开始进行能耗采集=====================");
         energyService.syncPower(null);
         Set<String> keys = redisUtil.scan(this.projectId + "." + this.gatewayId + ".*");

@@ -23,7 +23,7 @@ public class TemperatureHandler {
      *
      * @throws Exception
      */
-    public void processData() throws Exception {
+    public void processData() {
         log.info("=====================开始进行环境温度数据采集=====================");
         energyService.syncFloorTemperature();
         log.info("=====================环境温度数据采集完成=====================");
