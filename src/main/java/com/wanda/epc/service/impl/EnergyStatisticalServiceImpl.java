@@ -12,6 +12,7 @@ import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 import com.wanda.epc.mapper.energy.EnergyStatisticalMapper;
 import com.wanda.epc.service.IEnergyStatisticalService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -83,6 +84,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
                     .dayQuota(defaultValue).monthQuota(defaultValue).yearQuota(defaultValue)
                     .build();
         }
+        ratedData.removeIf(d -> StringUtils.isBlank(d.getTime()) || Objects.isNull(d.getRatedValue()));
         Map<String, BigDecimal> rateMap = new HashMap<>();
         if (!CollectionUtils.isEmpty(ratedData)) {
             rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue, (key1, key2) -> key1));
@@ -168,7 +170,12 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
                 .concat(buildingId).concat("_e1_t2");
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime timeFrom = LocalDateTime.of(localDate, LocalTime.of(0, 0));
-        return energyStatisticalMapper.getDay(tableName, dtf.format(timeFrom));
+        try{
+            return energyStatisticalMapper.getDay(tableName, dtf.format(timeFrom));
+        } catch (Exception e) {
+            log.error("查询日能耗失败, 表名：{}", tableName);
+        }
+        return BigDecimal.ZERO;
     }
 
     @Override
@@ -179,10 +186,9 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         try {
             return energyStatisticalMapper.getMonth(tableName);
         } catch (Exception e) {
-//            log.error("查询月能耗失败" + e.getMessage(), e);
             log.error("查询月能耗失败, 表名：{}", tableName);
         }
-        return new BigDecimal(0);
+        return BigDecimal.ZERO;
     }
 
     @Override

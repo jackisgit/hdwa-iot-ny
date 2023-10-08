@@ -1,7 +1,7 @@
 package com.wanda.epc.service.impl;
 
 import com.wanda.epc.entity.original.Temperature;
-import com.wanda.epc.mapper.original.TemperatureMapper;
+import com.wanda.epc.mapper.temperature.TemperatureMapper;
 import com.wanda.epc.service.ITemperatureService;
 import org.springframework.stereotype.Service;
 

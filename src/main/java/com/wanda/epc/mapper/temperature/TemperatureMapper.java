@@ -1,4 +1,4 @@
-package com.wanda.epc.mapper.original;
+package com.wanda.epc.mapper.temperature;
 
 import com.wanda.epc.entity.original.Temperature;
 import org.apache.ibatis.annotations.Param;
