@@ -76,7 +76,7 @@
             AND receivetime >= DATE_FORMAT(#{dto.startTime,jdbcType=VARCHAR}, '%Y-%m-%d' )
             AND sign IN
             <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
-                ${item}
+                #{item,jdbcType=VARCHAR}
             </foreach>
         GROUP BY time
     </select>
