@@ -29,7 +29,6 @@
         select *
         from temperature
         where type = #{type}
---         ORDER BY `point` ASC
         ORDER BY sort
     </select>
 
