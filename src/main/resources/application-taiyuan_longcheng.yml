@@ -1,0 +1,90 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.44.5.205:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.44.5.205:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.44.5.205:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+
+# 配置能源接口
+queryRatedDataUrl: http://10.44.5.206:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.44.5.206:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.44.5.206:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.44.5.206:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+# 总表功率
+totalPowerUrl: http://10.199.87.234:3333/edge/totalPower
+# 总表当月每日能耗
+totalDayEnergyCurrentMonthUrl: http://10.199.87.234:3333/edge/totalDayEnergyCurrentMonth
+# 总表年能耗
+totalYearEnergyUrl: http://10.199.87.234:3333/edge/totalYearEnergy
+
+wd:
+  projectId: PG_371125938
+
+epc:
+  # 广场id
+  gcId: 1502040050
+  # 能源表id
+  buildingId: 1502040001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "7011,7012,7015,7017"
+      "2F": "7007,7009,7010"
+      "3F": "7000,7001,7002,7003,7006,7022,7024"
+      "[娱乐楼二层大玩家内（南口）]": "7008"
+      "[滔博运动城（距离通往步行街西入口处）1F]": "7014"
+      "[娱乐楼一层ZARA主力店店铺内]": "7018"
+      "[百货一层扶梯入口处1F]": "7020"
+      "[百货二层扶梯入口处2F]": "7021"
+      "[综合楼二层宝贝王内（北）2F]": "7023"
+      "[影城空调自己控制需取消点位]": "7025"
+    pointMap:
+      "7000": "综合楼三层餐饮主力店铺外西入口处"
+      "7001": "步行街三层317B\318\319店铺外（中庭周围）3F"
+      "7002": "步行街三层339B/350/351店铺外（靠南）3F"
+      "7003": "步行街三层352/353/355店铺外（靠北）3F"
+      "7006": "步行街三层323A商铺外（南区）3F"
+      "7007": "步行街二层北区"
+      "7009": "步行街二层东区"
+      "7010": "综合楼二层宝贝王内（西）2F"
+      "7011": "步行街一层北口（距离北门约25米处）1F"
+      "7012": "步行街一层西口（距离西门约25米处）1F"
+      "7015": "步行街一层东区（距离东门约25米处）1F"
+      "7017": "STR店铺外（中庭周围）1F"
+      "7022": "百货三层扶梯入口处3F"
+      "7024": "派歌KTV3F"
+

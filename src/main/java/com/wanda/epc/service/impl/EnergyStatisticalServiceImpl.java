@@ -114,18 +114,18 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         BigDecimal day = new BigDecimal(0);
         // 月实际能耗
         BigDecimal month = new BigDecimal(0);
-        if (!CollectionUtils.isEmpty(actualUsageList)) {
-            DateTimeFormatter dtf1 = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            String dateStr = dtf1.format(nowDateTime);
-            for (TwentyFourPowerVo twentyFourPowerVo : actualUsageList) {
-                month = month.add(twentyFourPowerVo.getPowerValue());
-                if (Objects.equals(dateStr, twentyFourPowerVo.getTimeFrom())) {
-                    day = twentyFourPowerVo.getPowerValue();
-                }
-                // 设置每日能耗定额
-                twentyFourPowerVo.setRatedValue(rateMap.get(dtf.format(dtf1.parse(twentyFourPowerVo.getTimeFrom()))));
-            }
-        }
+//        if (!CollectionUtils.isEmpty(actualUsageList)) {
+//            DateTimeFormatter dtf1 = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+//            String dateStr = dtf1.format(nowDateTime);
+//            for (TwentyFourPowerVo twentyFourPowerVo : actualUsageList) {
+//                month = month.add(twentyFourPowerVo.getPowerValue());
+//                if (Objects.equals(dateStr, twentyFourPowerVo.getTimeFrom())) {
+//                    day = twentyFourPowerVo.getPowerValue();
+//                }
+//                // 设置每日能耗定额
+//                twentyFourPowerVo.setRatedValue(rateMap.get(dtf.format(dtf1.parse(twentyFourPowerVo.getTimeFrom()))));
+//            }
+//        }
         // 年实际能耗
         BigDecimal year = getYear(nowDateTime.getYear());
         log.info("日实际能耗：{}，月实际能耗：{}，年实际能耗：{}", day, month, year);
