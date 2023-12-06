@@ -35,7 +35,7 @@ public class TemperatureControlController {
      */
     @PostMapping("/queryFloorData")
     Result<List<TemperatureControlVo>> queryFloorData(@RequestBody TemperatureControlRequest temperatureControlRequest) {
-        List<TemperatureControlVo> temperatureData = temperatureControlService.getFloorList("0");
+        List<TemperatureControlVo> temperatureData = temperatureControlService.getFloorList();
         return Result.data(temperatureData);
     }
 
@@ -47,7 +47,7 @@ public class TemperatureControlController {
      */
     @PostMapping("/queryTemperatureData")
     Result<List<TemperatureControlVo>> getTemperatureData(@RequestBody TemperatureControlRequest temperatureControlRequest) {
-        List<TemperatureControlVo> temperatureData = temperatureControlService.getTemperatureList("1");
+        List<TemperatureControlVo> temperatureData = temperatureControlService.getTemperatureList();
         return Result.data(temperatureData);
     }
 

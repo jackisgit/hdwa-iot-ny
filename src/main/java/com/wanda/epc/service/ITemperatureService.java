@@ -21,20 +21,6 @@ public interface ITemperatureService {
     Temperature getTemperatureByFloor(String floor, String type);
 
     /**
-     * @description 新增楼层环境温度
-     * @author LianYanFei
-     * @date 2023/2/28
-     */
-    void save(Temperature temperature);
-
-    /**
-     * @description 修改楼层环境温度
-     * @author LianYanFei
-     * @date 2023/3/11
-     */
-    void update(Temperature temperature);
-
-    /**
      * @description 批量查询 0:环境温度 1:温控点位
      * @author LianYanFei
      * @date 2023/3/11

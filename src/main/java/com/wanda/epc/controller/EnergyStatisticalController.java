@@ -30,10 +30,10 @@ public class EnergyStatisticalController {
         return Result.data(energyStatistical);
     }
 
-    @PostMapping("/weekEnergyStatistical")
-    Result<List<TwentyFourPowerVo>> getWeekEnergyStatistical() {
-        List<TwentyFourPowerVo> weekEnergyStatistical = energyStatisticalService.getWeekEnergyStatistical();
-        return Result.data(weekEnergyStatistical);
-    }
+//    @PostMapping("/weekEnergyStatistical")
+//    Result<List<TwentyFourPowerVo>> getWeekEnergyStatistical() {
+//        List<TwentyFourPowerVo> weekEnergyStatistical = energyStatisticalService.getWeekEnergyStatistical();
+//        return Result.data(weekEnergyStatistical);
+//    }
 
 }

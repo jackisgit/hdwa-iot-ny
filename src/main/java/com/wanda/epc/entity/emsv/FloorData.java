@@ -1,6 +1,5 @@
 package com.wanda.epc.entity.emsv;
 
-import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,7 +17,6 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@TableName(value = "dq_setting_1101050001")
 public class FloorData implements Serializable {
     private String id;
 

@@ -14,13 +14,9 @@ import java.util.List;
  **/
 public interface ITemperatureControlService {
 
-    List<TemperatureControlVo> getFloorData();
+    List<TemperatureControlVo> getFloorList();
 
-    List<TemperatureControlVo> getFloorList(String type);
-
-    List<TemperatureControlVo> getTemperatureData();
-
-    List<TemperatureControlVo> getTemperatureList(String type);
+    List<TemperatureControlVo> getTemperatureList();
 
     List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest);
 

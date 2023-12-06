@@ -55,13 +55,13 @@ public class SideServiceDevice extends BaseDevice {
                     continue;
                 }
                 if (Objects.equals(dm.getOutParamId(), "EMCU_DailyAccE")) {
-                    BigDecimal day = energyStatisticalService.getDay(nowDate);
+                    BigDecimal day = energyStatisticalService.getDay();
                     log.info("=========日能耗：{}", day);
                     dm.setValue(String.valueOf(day));
                     dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
                     sendMessage(dm);
                 } else if (Objects.equals(dm.getOutParamId(), "EMCU_MonthlyAccE")) {
-                    BigDecimal month = energyStatisticalService.getMonth(nowDate.getYear(), nowDate.getMonth().getValue());
+                    BigDecimal month = energyStatisticalService.getMonth();
                     log.info("=========月能耗：{}", month);
                     dm.setValue(String.valueOf(month));
                     dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));

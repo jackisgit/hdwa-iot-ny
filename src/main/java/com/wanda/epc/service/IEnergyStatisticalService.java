@@ -18,40 +18,28 @@ public interface IEnergyStatisticalService {
 
     /**
      * 能源统计
-     *
-     * @return
      */
     EnergyStatisticalVo getEnergyStatistical();
 
-    /**
-     * 7天能源统计
-     *
-     * @return
-     */
-    List<TwentyFourPowerVo> getWeekEnergyStatistical();
+//    /**
+//     * 7天能源统计
+//     *
+//     * @return
+//     */
+//    List<TwentyFourPowerVo> getWeekEnergyStatistical();
 
     /**
      * 日实际能耗
-     *
-     * @param localDate
-     * @return
      */
-    BigDecimal getDay(LocalDate localDate);
+    BigDecimal getDay();
 
     /**
      * 月实际能耗
-     *
-     * @param year
-     * @param month
-     * @return
      */
-    BigDecimal getMonth(int year, int month);
+    BigDecimal getMonth();
 
     /**
      * 年实际能耗
-     *
-     * @param year
-     * @return
      */
     BigDecimal getYear(int year);
 
