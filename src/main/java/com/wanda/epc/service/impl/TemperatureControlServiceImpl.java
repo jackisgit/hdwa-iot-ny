@@ -59,15 +59,6 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         paramMap.put("projectId", buildingId);
         String result = HttpRequest.post(floorAndMainStoreTemperatureUrl)
                 .form(paramMap).execute().body();
-        return JSON.parseArray(result, TemperatureControlVo.class);
-    }
-
-    @Override
-    public List<TemperatureControlVo> getTemperatureList() {
-        Map<String, Object> paramMap = new HashMap<>();
-        paramMap.put("projectId", buildingId);
-        String result = HttpRequest.post(pointTemperatureUrl)
-                .form(paramMap).execute().body();
         List<TemperatureControlVo> voList = JSON.parseArray(result, TemperatureControlVo.class);
         // 全局 map里添加温控名称与 id 的映射关系
         if (floorNameIdMap.isEmpty()) {
@@ -76,6 +67,15 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
             });
         }
         return voList;
+    }
+
+    @Override
+    public List<TemperatureControlVo> getTemperatureList() {
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("projectId", buildingId);
+        String result = HttpRequest.post(pointTemperatureUrl)
+                .form(paramMap).execute().body();
+        return JSON.parseArray(result, TemperatureControlVo.class);
     }
 
     @Override

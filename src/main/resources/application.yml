@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: taiyuan_longcheng
+    active: zunyi_xishui
 
 # web访问端口号  约定：8088
 server:

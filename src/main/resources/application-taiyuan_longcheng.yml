@@ -1,5 +1,10 @@
 # spring配置
 spring:
+  iotdb:
+    ip: 127.0.0.1:6667
+    username: root
+    password: root
+    fetchSize: 10000
   redis:
     host: 10.141.160.148
     port: 16379
@@ -18,7 +23,8 @@ mqtt:
   qos: 1
   sendtopic: project/gcId/report
   setdownTopic: cloud/gcid/setdown
-  
+
+# 新能源平台的地址
 energy:
   ip: http://10.199.87.217/environment-quality-manage
 #  ip: http://localhost:8081
@@ -52,6 +58,9 @@ epc:
   # 广场id
   gcId: 1502040050
   # 能源表id
-  buildingId: PG_371125938
+  buildingId: PG_909349260
+
+
+
 
 
