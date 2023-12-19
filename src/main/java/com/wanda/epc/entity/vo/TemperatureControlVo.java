@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 /**
  * @program: side-collect-service
  * @description: 楼层数据响应对象
@@ -27,4 +29,6 @@ public class TemperatureControlVo {
     private int colour;
 
     private String location;
+
+    private Date receivetime;
 }

@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 /**
  * @program: side-collect-service
  * @description: 楼层数据响应对象
@@ -20,4 +22,6 @@ public class SignDataVo {
     private String dataSign;
 
     private double data;
+
+    private Date receivetime;
 }

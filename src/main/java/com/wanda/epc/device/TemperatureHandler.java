@@ -73,7 +73,7 @@ public class TemperatureHandler {
                 }
                 temperatureFloor.setDuration(duration);
                 temperatureFloor.setData(vo.getDataSign());
-                temperatureFloor.setUpdateTime(new Date());
+                temperatureFloor.setUpdateTime(vo.getReceivetime());
                 iTemperatureService.update(temperatureFloor);
             } else {
                 if (vo.getDataSign() < signOne || vo.getDataSign() > signTwo) {

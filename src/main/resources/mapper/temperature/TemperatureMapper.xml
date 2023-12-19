@@ -26,9 +26,10 @@
     </update>
 
     <select id="queryList" resultType="com.wanda.epc.entity.original.Temperature" parameterType="java.lang.String">
-        select *
+        select id,point,`type`,`time`,duration,
+        CASE WHEN update_time &lt; DATE_FORMAT(CURDATE(), '%Y-%m-%d') THEN '' ELSE `data` END AS `data`
         from temperature
-        where type = #{type}
+        where type =#{type}
         ORDER BY sort
     </select>
 

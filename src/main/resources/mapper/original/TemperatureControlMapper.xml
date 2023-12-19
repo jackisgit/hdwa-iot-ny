@@ -28,6 +28,7 @@
                     ${item}
                 </foreach>
             </if>
+        AND t1.receivetime &gt; DATE_FORMAT(CURDATE(), '%Y-%m-%d')
     </select>
 
 
@@ -35,7 +36,8 @@
             parameterType="com.wanda.epc.entity.dto.TemperatureControlDto">
         SELECT
             t1.sign AS dataSign,
-            t1.data
+            t1.data,
+            t1.receivetime
         FROM
             ${dto.tableName} t1
         INNER JOIN (

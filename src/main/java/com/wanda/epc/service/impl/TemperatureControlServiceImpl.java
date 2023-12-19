@@ -103,6 +103,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
                 TemperatureControlVo vo = new TemperatureControlVo();
                 vo.setLocation(localName);
                 vo.setDataSign(signDataVo.getData());
+                vo.setReceivetime(signDataVo.getReceivetime());
                 result.add(vo);
             } else {
                 log.error("温控点位无数据，请检查数据库数据. tableName: {}, sign: {}, localName: {}", tableName, sign, localName);

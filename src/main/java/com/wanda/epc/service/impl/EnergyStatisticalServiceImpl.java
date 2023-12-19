@@ -68,9 +68,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
                 .concat(buildingId).concat("_e1_t2");
         LocalDateTime nowDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
-        /*DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        String format = nowDateTime.format(formatter);*/
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
         // 当月每日能耗定额
         Map<String, Object> ratedDataParamMap = new HashMap<>();
         ratedDataParamMap.put("projectId", projectId);
@@ -92,7 +90,6 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
             rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue, (key1, key2) -> key1));
         }
         // 日能耗定额
-        String format1 = dtf.format(nowDateTime);
         BigDecimal dayQuota = Objects.isNull(rateMap.get(dtf.format(nowDateTime))) ? new BigDecimal(0) : rateMap.get(dtf.format(nowDateTime));
         // 月能耗定额
         BigDecimal monthQuota = new BigDecimal(0);
