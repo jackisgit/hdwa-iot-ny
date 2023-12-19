@@ -1,0 +1,93 @@
+# spring配置
+spring:
+  redis:
+    host: 10.132.16.106
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://10.132.16.106:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL1
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.132.16.12:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.132.16.12:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.132.16.12:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  temperature:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.132.16.12:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+# 配置能源接口
+queryRatedDataUrl: http://10.132.16.106:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.132.16.106:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.132.16.106:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.132.16.106:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+
+wd:
+  projectId: Pj5110110020
+
+epc:
+  # 广场id
+  gcId: 5110110020
+  # 能源表id
+  buildingId: 5110110001
+
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "9101,9102,9103,9104,9107,9108"
+      "2F": "9109,9110,9126,9111,9114,9115"
+      "3F": "9116,9117,9118,9119,9120,9122,9123"
+      "[热风北入口]": "9105"
+      "[优衣库]": "9106"
+      "[孩子王内衣区]": "9112"
+      "[孩子王童乐园]": "9113"
+      "[大玩家防火门柱子上]": "9121"
+      "[万达影城卖品区]": "9124"
+      "[万达影城７～８号厅中间]": "9125"
+    pointMap:
+      "9101": "1001旁边"
+      "9102": "1010旁边"
+      "9103": "1022旁边"
+      "9104": "1031旁边"
+      "9107": "1056旁边"
+      "9108": "百1F16"
+      "9109": "2002旁边"
+      "9110": "2013旁边"
+      "9126": "2021旁边"
+      "9111": "2030旁边"
+      "9114": "2053旁边"
+      "9115": "2F08旁边"
+      "9116": "3003旁"
+      "9117": "3031门前"
+      "9118": "3007旁边"
+      "9119": "3016旁边"
+      "9120": "3023旁边"
+      "9122": "3026旁边"
+      "9123": "劲浪旁"
+
