@@ -1,0 +1,69 @@
+# 新能源平台的地址
+energy:
+  ip: http://10.199.87.217/environment-quality-manage
+#  ip: http://localhost:8081
+wd:
+  projectId: Pj3506020070
+
+epc:
+  # 广场id
+  gcId: 3506020070
+  # 能源表id
+  buildingId: PG_212721964
+  # 机电服务器 ip
+  ip: 10.71.32.102
+
+# spring配置
+spring:
+  iotdb:
+    ip: 127.0.0.1:6667
+    username: root
+    password: root
+    fetchSize: 10000
+  redis:
+    host: ${epc.ip}
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://${epc.ip}:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置能源接口
+queryRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+# 总表功率
+totalPowerUrl: ${energy.ip}/edge/totalPower
+# 总表当月每日能耗
+totalDayEnergyCurrentMonthUrl: ${energy.ip}/edge/totalDayEnergyCurrentMonth
+# 总表日能耗
+totalDayEnergy: ${energy.ip}/edge/totalDayEnergy
+# 总表月能耗
+totalMonthEnergyUrl: ${energy.ip}/edge/totalMonthEnergy
+# 总表年能耗
+totalYearEnergyUrl: ${energy.ip}/edge/totalYearEnergy
+# 楼层和主力店实时温度
+floorAndMainStoreTemperatureUrl: ${energy.ip}/edge/floorAndMainStoreTemperature
+# 温控点位实时温度
+pointTemperatureUrl: ${energy.ip}/edge/pointTemperature
+# 楼层或主力店温度走势图
+floorOrMainStoreTemperatureChartUrl: ${energy.ip}/edge/floorOrMainStoreTemperatureChart
+
+
+
+
+
+
+
