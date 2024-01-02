@@ -6,13 +6,13 @@ spring:
     password: root
     fetchSize: 10000
   redis:
-    host: 10.141.160.148
+    host: 10.71.32.102
     port: 16379
     password:
 
 # mqtt配置
 mqtt:
-  hostUrl: tcp://10.141.160.148:1883
+  hostUrl: tcp://10.71.32.102:1883
   username: admin
   password: wanda@1234
   client-id: IOT-EPC-${wd.projectId}-NYGL
@@ -30,10 +30,10 @@ energy:
 #  ip: http://localhost:8081
 
 # 配置能源接口
-queryRatedDataUrl: http://10.141.160.148:6666/zkt-monitor/energy/rated/queryRatedData
-queryMonthSumRatedDataUrl: http://10.141.160.148:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://10.141.160.148:6666/zkt-monitor/energy/rated/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://10.141.160.148:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+queryRatedDataUrl: http://10.71.32.102:6666/zkt-monitor/energy/rated/queryRatedData
+queryMonthSumRatedDataUrl: http://10.71.32.102:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.71.32.102:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.71.32.102:6666/zkt-monitor/energy/rated/queryDaySumRatedData
 # 总表功率
 totalPowerUrl: ${energy.ip}/edge/totalPower
 # 总表当月每日能耗
@@ -52,13 +52,13 @@ pointTemperatureUrl: ${energy.ip}/edge/pointTemperature
 floorOrMainStoreTemperatureChartUrl: ${energy.ip}/edge/floorOrMainStoreTemperatureChart
 
 wd:
-  projectId: Pj1401050070
+  projectId: Pj3506020070
 
 epc:
   # 广场id
-  gcId: 1502040050
+  gcId: 3506020070
   # 能源表id
-  buildingId: PG_909349260
+  buildingId: PG_212721964
 
 
 
