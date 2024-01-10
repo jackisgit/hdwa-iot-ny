@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: qiqihaer
+    active: liuan_jinan
 
 # web访问端口号  约定：8088
 server:
