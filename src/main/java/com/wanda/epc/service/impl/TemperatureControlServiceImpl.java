@@ -57,6 +57,7 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
             temperatureControlVo.setFloorName(floor.getKey());
             List<String> signList = Arrays.asList(floor.getValue().split(","));
             temperatureControlVo.setDataSign(temperatureControlMapper.getData(controlDto, signList));
+            temperatureControlVo.setReceivetime(new Date());
             resultList.add(temperatureControlVo);
         }
         return resultList;
