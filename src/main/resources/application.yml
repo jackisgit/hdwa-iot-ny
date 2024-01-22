@@ -1,7 +1,7 @@
 # 环境配置
 spring:
   profiles:
-    active: nanning_wandamao
+    active: beijing_cbd
 
 # web访问端口号  约定：8088
 server:
