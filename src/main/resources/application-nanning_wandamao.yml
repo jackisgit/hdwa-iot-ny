@@ -38,7 +38,7 @@ db:
     password: 123456
   temperature:
     driver-class-name: com.mysql.jdbc.Driver
-    jdbc-url: jdbc:mysql://10.8.14.99:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    jdbc-url: jdbc:mysql://10.13.62.138:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
     username: pbsage
     password: 123456
 # 配置能源接口
@@ -55,7 +55,9 @@ epc:
   gcId: 4501091000
   # 能源表id
   buildingId: 4501080001
-
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t1
 # 能源温控点位
 temperature:
   control:
