@@ -43,7 +43,7 @@ public class CommonTask {
      *
      * @throws Exception
      */
-    @Scheduled(cron = "0 0/5 * * * ?")
+//    @Scheduled(cron = "0 0/5 * * * ?")
     public void processData2() throws Exception {
         temperatureHandler.processData();
     }

@@ -47,6 +47,10 @@ queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/q
 queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
 queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
 
+queryFloorData: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryFloorData
+getHourlyTemperature: http://10.199.87.120:32050/api-ibms-monitor/openApi/getHourlyTemperature
+
+
 wd:
   projectId: Pj1101050001
 
@@ -66,5 +70,27 @@ temperature:
     floorMap:
       "1F": "1001"
     pointMap:
-      "1001": "CBD"
+      "data.Pj1101050001.BA.Eq1101050001e66602f4399240f89e323d503cc7561d-6308": "B2_2南温度"
+      "data.Pj1101050001.BA.Eq1101050001d49500fc28b54af9b3b4c89efa3d34ec-6308": "B3_8配电温度"
+      "data.Pj1101050001.BA.Eq1101050001d3e8f43bcf1e435fb75f998a0c6a7de1-6308": "电梯机房室内温度"
+      "data.Pj1101050001.BA.Eq1101050001d17a9e59a55a41fe9510baaaf77f2a64-6308": "F16楼层走廊温度"
+      "data.Pj1101050001.BA.Eq1101050001a97bb53518694dc0917228c53e3a2cec-6308": "B3_7车库南温度"
+      "data.Pj1101050001.BA.Eq1101050001a4a446f66d0e45eb8ccc65bd7700aba5-6308": "B2_3南温度"
+      "data.Pj1101050001.BA.Eq11010500019b83b6e8a132447f973f9c98a0bf113c-6308": "B2_3北温度"
+      "data.Pj1101050001.BA.Eq110105000193bd4e517ed84c3da7423b46ce29c9c2-6308": "B3_6车库温度"
+      "data.Pj1101050001.BA.Eq11010500018d4848167b7c4ebfa3735f08532c227a-6308": "B2_1车库温度"
+      "data.Pj1101050001.BA.Eq1101050001894786604f0f4df0b48dd04a23c6af79-6308": "F18楼层走廊温度"
+      "data.Pj1101050001.BA.Eq1101050001864e4fa93be64d2b96ce447be64c1cbe-6308": "B2_2北温度"
+      "data.Pj1101050001.BA.Eq11010500017e01e0b608974639bff2cf6693d53e81-6308": "B2_1南温度"
+      "data.Pj1101050001.BA.Eq110105000166a058cfc866426e92cdb8ac9eda3846-6308": "消防电梯机房温度"
+      "data.Pj1101050001.BA.Eq1101050001651d183384c34ccabe54db01d3485cf8-6308": "车库南温度"
+      "data.Pj1101050001.BA.Eq11010500015c5e0a0112a64e1c8963c9cdbe47bb91-6308": "配电室温度"
+      "data.Pj1101050001.BA.Eq11010500015b6a3b1f23f94cff9855761261033d6a-6308": "B2_3车库温度"
+      "data.Pj1101050001.BA.Eq110105000155e6743986d848cf8980c39823e9543b-6308": "B2_1北温度"
+      "data.Pj1101050001.BA.Eq11010500014c18884818f3485d867af724e4e0f248-6308": "生活水泵房温度"
+      "data.Pj1101050001.BA.Eq11010500013a8fa14a11d0412d8bc71a4110a29a96-6308": "B3_7车库北温度"
+      "data.Pj1101050001.BA.Eq110105000128077f0f04de43e3af952b7162e5dc6d-6308": "B3_4温度"
+      "data.Pj1101050001.BA.Eq11010500010e053b4d91b940a7950cc98503298aa2-6308": "换热机房温度"
+      "data.Pj1101050001.BA.Eq11010500010ab4be52e0ae44e6a2a868b60bd8be89-6308": "F21楼层走廊温度"
+      "data.Pj1101050001.BA.Eq110105000109733a03e4ec4b0f887a7f6659ec570c-6308": "F09-温度探测器-1"
 

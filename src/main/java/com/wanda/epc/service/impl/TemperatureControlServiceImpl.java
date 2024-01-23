@@ -1,7 +1,11 @@
 package com.wanda.epc.service.impl;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.http.HttpRequest;
+import com.alibaba.fastjson.JSON;
+import com.wanda.epc.common.RedisUtil;
 import com.wanda.epc.common.TemperatureControlProperties;
+import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.dto.TemperatureControlDto;
 import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.request.HourlyTemperatureRequest;
@@ -9,6 +13,7 @@ import com.wanda.epc.entity.vo.HourlyTemperatureVo;
 import com.wanda.epc.entity.vo.SignDataVo;
 import com.wanda.epc.entity.vo.TemperatureControlVo;
 import com.wanda.epc.mapper.original.TemperatureControlMapper;
+import com.wanda.epc.param.DeviceMessage;
 import com.wanda.epc.service.ITemperatureControlService;
 import com.wanda.epc.service.ITemperatureService;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +37,8 @@ import java.util.stream.Collectors;
 @Service
 public class TemperatureControlServiceImpl implements ITemperatureControlService {
 
+    @Autowired
+    RedisUtil redisUtil;
 
     @Resource
     private TemperatureControlMapper temperatureControlMapper;
@@ -44,6 +51,15 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
 
     @Value("${epc.buildingId}")
     private String buildingId;
+
+    @Value("${queryFloorData}")
+    private String queryFloorData;
+
+    @Value("${getHourlyTemperature}")
+    private String getHourlyTemperature;
+
+    @Value("${authorization}")
+    private String authorization;
 
 
     @Override
@@ -63,29 +79,12 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
     }
 
     @Override
-    public List<TemperatureControlVo> getFloorList(String type) {
-        List<Temperature> temperatures = iTemperatureService.queryList(type);
-        List<TemperatureControlVo> list = new ArrayList<>();
-        if (!CollectionUtils.isEmpty(temperatures)) {
-            list = temperatures.stream().map(temperature -> {
-                TemperatureControlVo temperatureControlVo = new TemperatureControlVo();
-                int duration = temperature.getDuration();
-                if (duration <= 12 && duration >= 6) {
-                    temperatureControlVo.setTime(duration * 5);
-                    temperatureControlVo.setColour(1);
-                } else if (duration >= 12) {
-                    temperatureControlVo.setTime(duration * 5);
-                    temperatureControlVo.setColour(2);
-                } else {
-                    temperatureControlVo.setTime(0);
-                    temperatureControlVo.setColour(0);
-                }
-                temperatureControlVo.setFloorName(temperature.getPoint());
-                temperatureControlVo.setDataSign(temperature.getData() != null ? temperature.getData() : 0);
-                return temperatureControlVo;
-            }).collect(Collectors.toList());
-        }
-        return list;
+    public List<TemperatureControlVo> getFloorList(String projectId) {
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("projectId", projectId);
+        String body = HttpRequest.get(queryFloorData).header("Authorization", authorization).form(paramMap).execute().body();
+        List<TemperatureControlVo> temperatureData = JSON.parseArray(body, TemperatureControlVo.class);
+        return temperatureData;
     }
 
     @Override
@@ -112,43 +111,31 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
     }
 
     @Override
-    public List<TemperatureControlVo> getTemperatureList(String type) {
+    public List<TemperatureControlVo> getTemperatureList() {
         List<TemperatureControlVo> list = new ArrayList<>();
-        List<Temperature> temperatures = iTemperatureService.queryList(type);
-        if (!CollectionUtils.isEmpty(temperatures)) {
-            temperatures.forEach(temperature -> {
-                TemperatureControlVo temperatureControlVo = new TemperatureControlVo();
-                int duration = temperature.getDuration();
-                if (duration <= 12 && duration >= 6) {
-                    temperatureControlVo.setTime(duration * 5);
-                    temperatureControlVo.setColour(1);
-                } else if (duration >= 12) {
-                    temperatureControlVo.setTime(duration * 5);
-                    temperatureControlVo.setColour(1);
-                } else {
-                    temperatureControlVo.setTime(0);
-                    temperatureControlVo.setColour(0);
-                }
-                temperatureControlVo.setLocation(temperature.getPoint());
-                temperatureControlVo.setDataSign(temperature.getData() != null ? temperature.getData() : 0);
-                list.add(temperatureControlVo);
-            });
+        Map<String, String> pointMap = temperatureControlProperties.getPointMap();
+        for (String key :pointMap.keySet()){
+            DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
+            String value = dm.getValue();
+            if (dm !=null && StringUtils.isNotEmpty(value) && !value.equals("0") && !value.equals("0.0")){
+                TemperatureControlVo temperature = new TemperatureControlVo();
+                temperature.setColour(1);
+                temperature.setLocation(pointMap.get(key));
+                temperature.setDataSign(Double.valueOf(value));
+                list.add(temperature);
+            }
         }
         return list;
     }
 
     @Override
     public List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest) {
-        String sign = temperatureControlProperties.getFloorMap().get(hourlyTemperatureRequest.getFloor());
-        if (StringUtils.isBlank(sign)) {
-            return new ArrayList<>();
-        }
-        String month = DateUtil.format(new Date(), "yyyyMM");
-        String startTime = DateUtil.format(DateUtil.beginOfDay(new Date()), "yyyy-MM-dd");
-        String tableName = month.concat("_monthdata_").concat(buildingId);
-        TemperatureControlDto controlDto = TemperatureControlDto.builder().funcId("209").tableName(tableName).startTime(startTime).build();
-        List<String> signList = Arrays.asList(sign.split(","));
-        return temperatureControlMapper.getHourlyTemperature(controlDto, signList);
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("projectId", hourlyTemperatureRequest.getProjectId());
+        paramMap.put("floorId", hourlyTemperatureRequest.getFloor());
+        String body = HttpRequest.get(getHourlyTemperature).header("Authorization", authorization).form(paramMap).execute().body();
+        List<HourlyTemperatureVo> hourlyTemperature = JSON.parseArray(body, HourlyTemperatureVo.class);
+        return hourlyTemperature;
     }
 
     private Double queryTemperature(String tableName, List<String> signList) {

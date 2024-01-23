@@ -27,4 +27,6 @@ public class TemperatureControlVo {
     private int colour;
 
     private String location;
+
+    private String floorId;
 }
