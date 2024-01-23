@@ -14,5 +14,7 @@ public class HourlyTemperatureRequest {
 
     private String floor;
 
+    private String floorId;
+
     private String projectId;
 }

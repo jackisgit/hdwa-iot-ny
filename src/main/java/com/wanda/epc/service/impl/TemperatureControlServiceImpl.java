@@ -132,9 +132,15 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
     public List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest) {
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("projectId", hourlyTemperatureRequest.getProjectId());
-        paramMap.put("floorId", hourlyTemperatureRequest.getFloor());
+        paramMap.put("floorId", hourlyTemperatureRequest.getFloorId());
         String body = HttpRequest.get(getHourlyTemperature).header("Authorization", authorization).form(paramMap).execute().body();
         List<HourlyTemperatureVo> hourlyTemperature = JSON.parseArray(body, HourlyTemperatureVo.class);
+        hourlyTemperature = hourlyTemperature.stream()
+                .map(temp -> {
+                    temp.setSignData(Math.round(temp.getSignData() * 100.0) / 100.0);
+                    return temp;
+                })
+                .collect(Collectors.toList());
         return hourlyTemperature;
     }
 
