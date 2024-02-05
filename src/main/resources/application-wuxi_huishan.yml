@@ -36,56 +36,61 @@ db:
     jdbc-url: jdbc:mysql://10.25.16.115:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
     username: pbsage
     password: 123456
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
 
+power:
+  tableSuffix: e1_t0
 # 配置能源接口
-queryRatedDataUrl: http://10.25.16.52:6666/zkt-monitor/energy/rated/queryRatedData
-queryMonthSumRatedDataUrl: http://10.25.16.52:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://10.25.16.52:6666/zkt-monitor/energy/rated/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://10.25.16.52:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
 
 wd:
-  projectId: Pj3202060020
+  projectId: Pj3306210010
 
 epc:
   # 广场id
-  gcId: 3202060020
+  gcId: 3306210010
   # 能源表id
-  buildingId: 3202060001
+  buildingId: 3306210001
 
 # 能源温控点位
 temperature:
   control:
     floorMap:
-      "1F": "9013,9021,9007,9002,9003,9006,9014,9009,9010,9011,9008,9012"
-      "2F": "9022,9004,9005,9023"
-      "3F": "9001,9015,9016,9017,9018,9019,9024,9025"
-      "4F": "9020"
-      "B1": "9026"
+      "3F": "1026,1020,1019,1018,1017,1016,1015,1014"
+      "2F": "1025,1024,1023,1022,1013,1012,1011"
+      "1F": "1001,1002,1003,1004,1005,1006,1007,1008,1009,1010"
     pointMap:
-      "9001": "3F南面小长廊"
-      "9013": "1F1号大门附近"
-      "9015": "3F南面小长廊"
-      "9016": "3F北面小长廊"
-      "9017": "3F圆中庭"
-      "9018": "3F椭圆中庭"
-      "9019": "3F长廊中间"
-      "9020": "4F影城主通道"
-      "9026": "B1F孩子王"
-      "9021": "百货1F"
-      "9022": "百货2F"
-      "9024": "百货3F"
-      "9025": "3F百货联通口"
-      "9007": "1F圆中庭"
-      "9002": "1F4#通道"
-      "9003": "1F3#通道"
-      "9004": "2F大玩家"
-      "9005": "2F纪念日"
-      "9006": "1FH&M"
-      "9014": "1F5#通道"
-      "9023": "2F百货联通口"
-      "9009": "1F3号大门"
-      "9010": "1F椭圆中庭"
-      "9011": "1F2号大门"
-      "9008": "1F4号大门"
-      "9012": "1F优衣库"
-
+      "1001": "一层西入口"
+      "1002": "一层西圆厅"
+      "1003": "一层西圆厅电梯边"
+      "1004": "一层长廊西边"
+      "1005": "一层长廊中间"
+      "1006": "一层以纯店内"
+      "1007": "一层长廊东边"
+      "1008": "一层圆厅东边"
+      "1009": "一层东入口"
+      "1010": "一层优衣库店内"
+      "1011": "二层长廊西"
+      "1012": "二楼扶梯中"
+      "1013": "二层长廊东"
+      "1014": "三层西短廊"
+      "1015": "三层西圆厅"
+      "1016": "三层长廊西"
+      "1017": "三层长廊中"
+      "1018": "三层韩京等候区"
+      "1019": "三层东园厅"
+      "1020": "三层东短廊"
+      "1021": "一楼木马王国店内"
+      "1022": "二楼三福门口"
+      "1023": "二楼百货连通口东"
+      "1024": "二楼李宁门口"
+      "1025": "二楼铜锣湾KTV"
+      "1026": "三楼长廊中北"
