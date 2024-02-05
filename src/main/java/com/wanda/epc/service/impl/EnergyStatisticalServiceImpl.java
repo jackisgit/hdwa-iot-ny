@@ -77,22 +77,12 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         ratedDataParamMap.put("queryTime", queryTime);
         String body1 = HttpRequest.get(queryRatedDataUrl).header("Authorization", authorization).form(ratedDataParamMap).execute().body();
         List<RatedData> ratedData = JSON.parseArray(body1, RatedData.class);
-        // 判断是否已导入能耗定额
-        if (CollectionUtils.isEmpty(ratedData)) {
-            BigDecimal defaultValue = new BigDecimal(0);
-            return EnergyStatisticalVo.builder().actualUsageList(new ArrayList<>())
-                    .dayUsage(defaultValue).monthUsage(defaultValue).yearUsage(defaultValue)
-                    .day(defaultValue).month(defaultValue).year(defaultValue).lastYear(defaultValue)
-                    .dayQuota(defaultValue).monthQuota(defaultValue).yearQuota(defaultValue)
-                    .build();
-        }
         ratedData.removeIf(d -> StringUtils.isBlank(d.getTime()) || Objects.isNull(d.getRatedValue()));
         Map<String, BigDecimal> rateMap = new HashMap<>();
         if (!CollectionUtils.isEmpty(ratedData)) {
             rateMap = ratedData.stream().collect(Collectors.toMap(RatedData::getTime, RatedData::getRatedValue, (key1, key2) -> key1));
         }
         // 日能耗定额
-        String format1 = dtf.format(nowDateTime);
         BigDecimal dayQuota = Objects.isNull(rateMap.get(dtf.format(nowDateTime))) ? new BigDecimal(0) : rateMap.get(dtf.format(nowDateTime));
         // 月能耗定额
         BigDecimal monthQuota = new BigDecimal(0);
@@ -105,7 +95,10 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         yearSumRatedDataParamMap.put("queryTime", queryTime);
         String yearSumRatedDataResult = HttpRequest.get(queryYearSumRatedDataUrl).header("Authorization", authorization).form(yearSumRatedDataParamMap).execute().body();
         JSONObject yearSumRatedData = JSON.parseObject(yearSumRatedDataResult, JSONObject.class);
-        BigDecimal yearQuota = new BigDecimal(String.valueOf(yearSumRatedData.get("ratedValue")));
+        BigDecimal yearQuota = new BigDecimal("0");
+        if (yearSumRatedData != null) {
+            yearQuota = new BigDecimal(String.valueOf(yearSumRatedData.get("ratedValue")));
+        }
         log.info("日能耗定额：{}，月能耗定额：{}，年能耗定额：{}", dayQuota, monthQuota, yearQuota);
 
         // 查询当月每日实际能耗
