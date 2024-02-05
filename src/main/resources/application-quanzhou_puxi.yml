@@ -1,0 +1,103 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
+
+# 配置能源接口
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
+wd:
+  projectId: Pj3505030030
+
+epc:
+  # 广场id
+  gcId: 3505030030
+  # 能源表id
+  buildingId: 3505030001
+
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t0
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "B001": "9010,9027"
+      "F001": "9001,9002,9003,9004,9005,9006,9007,9008,9021"
+      "F002": "9009,9011,9012,9013,9014,9025"
+      "F003": "9015,9016,9017,9018,9019,9022,9026"
+      "F004": "9020"
+      "F005": "9023"
+      "H&M 2F店内": "9009"
+      "H&M 1F店内": "9006"
+      "ZARA店内": "9007"
+      "优衣库店内": "9008"
+      "特步店服务台边": "9011"
+      "大玩家店内": "9012"
+      "孩子王": "9026"
+      "百货五楼": "9023"
+
+    pointMap:
+      "9010": "主题街区（犇蛙门口）"
+      "9027": "F3门口"
+      "9001": "1号门入口"
+      "9002": "1F椭圆中庭（Fornarina门口）"
+      "9003": "1F7号通道口"
+      "9004": "1F圆中庭（izzue门口）"
+      "9005": "2号门入口"
+      "9021": "百货一楼"
+      "9013": "2F椭圆中庭"
+      "9014": "2F8号通道口"
+      "9025": "2F圆形中庭"
+      "9015": "肯德基门口"
+      "9016": "3F椭圆中庭(大丰收门口）"
+      "9017": "3F8号通道口"
+      "9018": "3F圆中庭（蕉叶门口）"
+      "9019": "鑫客家门口"
+      "9022": "百货三楼"
+      "9020": "影城入口"
+
+
+
