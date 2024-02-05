@@ -1,0 +1,100 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
+
+# 配置能源接口
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
+wd:
+  projectId: Pj3413020010
+
+epc:
+  # 广场id
+  gcId: 3413020010
+  # 能源表id
+  buildingId: 3413020001
+
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t0
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "3F": "1026,1020,1019,1018,1017,1016,1015,1014"
+      "2F": "1025,1024,1023,1022,1013,1012,1011"
+      "1F": "1001,1002,1003,1004,1005,1006,1007,1008,1009,1010"
+    pointMap:
+      "1001": "一层西入口"
+      "1002": "一层西圆厅"
+      "1003": "一层西圆厅电梯边"
+      "1004": "一层长廊西边"
+      "1005": "一层长廊中间"
+      "1006": "一层以纯店内"
+      "1007": "一层长廊东边"
+      "1008": "一层圆厅东边"
+      "1009": "一层东入口"
+      "1010": "一层优衣库店内"
+      "1011": "二层长廊西"
+      "1012": "二楼扶梯中"
+      "1013": "二层长廊东"
+      "1014": "三层西短廊"
+      "1015": "三层西圆厅"
+      "1016": "三层长廊西"
+      "1017": "三层长廊中"
+      "1018": "三层韩京等候区"
+      "1019": "三层东园厅"
+      "1020": "三层东短廊"
+      "1021": "一楼木马王国店内"
+      "1022": "二楼三福门口"
+      "1023": "二楼百货连通口东"
+      "1024": "二楼李宁门口"
+      "1025": "二楼铜锣湾KTV"
+      "1026": "三楼长廊中北"
+
+
+
+
