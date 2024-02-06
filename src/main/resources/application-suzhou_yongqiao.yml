@@ -23,17 +23,17 @@ mqtt:
 db:
   original:
     driver-class-name: com.mysql.jdbc.Driver
-    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    jdbc-url: jdbc:mysql://10.117.32.50:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
     username: pbsage
     password: 123456
   energy:
     driver-class-name: com.mysql.jdbc.Driver
-    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    jdbc-url: jdbc:mysql://10.117.32.50:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
     username: pbsage
     password: 123456
   emsv:
     driver-class-name: com.mysql.jdbc.Driver
-    jdbc-url: jdbc:mysql://10.60.7.226:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    jdbc-url: jdbc:mysql://10.117.32.50:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
     username: pbsage
     password: 123456
   temperature:
@@ -64,37 +64,32 @@ power:
 temperature:
   control:
     floorMap:
-      "3F": "1026,1020,1019,1018,1017,1016,1015,1014"
-      "2F": "1025,1024,1023,1022,1013,1012,1011"
-      "1F": "1001,1002,1003,1004,1005,1006,1007,1008,1009,1010"
+      "1F": "8001,8002,8003,8004,8006,8007,8008,8009"
+      "2F": "8010,8011,8013,8016,8017,8018"
+      "3F": "8020,8021,8024,8025"
+      "孩子王": "8005"
+      "苏宁易购": "8014"
+      "宝贝王": "8015"
+      "大玩家": "8022"
+      "万达影城": "8026"
+      "金滏山": "8019"
+      "滔博运动": "8012"
     pointMap:
-      "1001": "一层西入口"
-      "1002": "一层西圆厅"
-      "1003": "一层西圆厅电梯边"
-      "1004": "一层长廊西边"
-      "1005": "一层长廊中间"
-      "1006": "一层以纯店内"
-      "1007": "一层长廊东边"
-      "1008": "一层圆厅东边"
-      "1009": "一层东入口"
-      "1010": "一层优衣库店内"
-      "1011": "二层长廊西"
-      "1012": "二楼扶梯中"
-      "1013": "二层长廊东"
-      "1014": "三层西短廊"
-      "1015": "三层西圆厅"
-      "1016": "三层长廊西"
-      "1017": "三层长廊中"
-      "1018": "三层韩京等候区"
-      "1019": "三层东园厅"
-      "1020": "三层东短廊"
-      "1021": "一楼木马王国店内"
-      "1022": "二楼三福门口"
-      "1023": "二楼百货连通口东"
-      "1024": "二楼李宁门口"
-      "1025": "二楼铜锣湾KTV"
-      "1026": "三楼长廊中北"
-
-
-
-
+      "8001": "金利来"
+      "8002": "雅戈尔"
+      "8003": "通灵"
+      "8004": "克徕帝"
+      "8006": "奥康国际"
+      "8007": "maxwin"
+      "8008": "达芙妮"
+      "8009": "SKECHERS"
+      "8010": "韩流尚品"
+      "8011": "红蜻蜓"
+      "8013": "新百伦领跑"
+      "8016": "开心碰碰车"
+      "8017": "男生女生"
+      "8018": "Balabala"
+      "8020": "蛙知道"
+      "8021": "尊品牛排"
+      "8024": "茉莉"
+      "8025": "喜虾客"
