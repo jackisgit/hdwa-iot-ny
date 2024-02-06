@@ -1,5 +1,6 @@
 package com.wanda.epc.controller;
 
+import com.alibaba.fastjson.JSONObject;
 import com.wanda.epc.common.api.Result;
 import com.wanda.epc.entity.request.HourlyTemperatureRequest;
 import com.wanda.epc.entity.vo.EnergyStatisticalVo;
@@ -33,10 +34,17 @@ public class EnergyController {
     @Autowired
     private IEnergyService energyService;
 
+    private final String tableSuffix = "e1_t0";
+
+
     @ApiOperation("24小时功率")
     @PostMapping("/power/queryTwentyFourPower")
-    public Result<List<TwentyFourPowerVo>> queryTwentyFourPower() {
-        return Result.data(energyService.queryTwentyFourPower(null));
+    public Result<JSONObject> queryTwentyFourPower() {
+        List<TwentyFourPowerVo> twentyFourPower = energyService.queryTwentyFourPower(null);
+        JSONObject result = new JSONObject();
+        result.put("twentyFourPower",twentyFourPower);
+        result.put("type",tableSuffix);
+        return Result.data(result);
     }
 
     @ApiOperation("楼层均温")

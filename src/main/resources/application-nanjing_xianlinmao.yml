@@ -10,7 +10,7 @@ mqtt:
   hostUrl: tcp://10.12.78.110:1883
   username: admin
   password: wanda@1234
-  client-id: IOT-EPC-${wd.projectId}-NYGL
+  client-id: IOT-EPC-${wd.projectId}-NYGL-NEW
   cleanSession: true
   reconnect: true
   keepAlive: 100
@@ -28,10 +28,10 @@ db:
     password: wanda@1234
 
 # 配置能源接口
-queryRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryRatedData
-queryMonthSumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://10.12.78.110:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
 
 wd:
   projectId: Pj3201130020
