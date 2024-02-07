@@ -226,7 +226,7 @@ public class EnergyServiceImpl implements IEnergyService {
     public EnergyStatisticalVo getEnergyStatistical() {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
         LocalDateTime todayDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         // 当月每日能耗定额
         Map<String, Object> ratedDataParamMap = new HashMap<>();
         ratedDataParamMap.put("projectId", projectId);
