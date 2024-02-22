@@ -1,0 +1,96 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: wanda@1234
+  energy:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: wanda@1234
+  emsv:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: wanda@1234
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: wanda@1234
+
+# 配置能源接口
+queryRatedDataUrl: http://10.199.208.69:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.208.69:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.208.69:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.208.69:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
+wd:
+  projectId: Pj2102110210
+
+epc:
+  # 广场id
+  gcId: 2102110210
+  # 能源表id
+  buildingId: 2102110001
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t1
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011"
+      "2F": "1023,1024"
+      "3F": "1014,1015,1016,1017,1018,1019"
+      "[二层大玩家内]": "1012"
+      "[二层宝贝王]": "1013"
+      "[一层百货女鞋专柜旁]": "1020"
+      "[一层百货扶梯旁]": "1021"
+      "[五层百货扶梯旁]": "1022"
+      "[四层影城6号厅旁]": "1025"
+    pointMap:
+      "1000": "一层1号楼入口处"
+      "1001": "一层椭圆中庭百货口处"
+      "1002": "一层4号门入口处"
+      "1003": "一层椭圆中庭与圆中庭中间处"
+      "1004": "一层圆中庭处"
+      "1005": "一层NOVO店内"
+      "1006": "一层3号们入口处"
+      "1007": "一层MUJI店内"
+      "1008": "一层HM店内"
+      "1009": "一层UNIQLO店内"
+      "1010": "一层圆中庭与2号门中间处"
+      "1011": "一层2号门入口处"
+      "1014": "三层1号门电梯口处"
+      "1015": "三层百货入口处"
+      "1016": "三层椭圆中庭"
+      "1017": "三层椭圆中庭与圆中庭中间处"
+      "1018": "三层椭圆中庭处"
+      "1019": "三层2号门电梯入口附近"
+      "1023": "二层步行街7号通道口"
+      "1024": "二层步行街8号通道口"
+
