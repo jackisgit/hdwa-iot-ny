@@ -55,7 +55,9 @@ epc:
   gcId: 2101060150
   # 能源表id
   buildingId: 2101060002
-
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t1
 # 能源温控点位
 temperature:
   control:
