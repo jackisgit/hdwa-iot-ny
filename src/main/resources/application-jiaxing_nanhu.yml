@@ -10,7 +10,7 @@ mqtt:
   hostUrl: tcp://127.0.0.1:1883
   username: admin
   password: wanda@1234
-  client-id: IOT-EPC-${wd.projectId}-NYGL
+  client-id: IOT-EPC-${wd.projectId}-NYGL-NEW
   cleanSession: true
   reconnect: true
   keepAlive: 100
