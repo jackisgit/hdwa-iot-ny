@@ -8,8 +8,8 @@
         <version>1.0.0</version>
     </parent>
 
-    <artifactId>iot_epc_ny</artifactId>
-    <version>1.0.0-R20231123</version>    <!--    大的版本升级修改第一位;大的bug修复-修改第二位;小的bug修复修改第三位;-->
+    <artifactId>hdwa-iot-ny</artifactId>
+    <version>1.0.0</version>
 
     <properties>
         <fast.json.version>2.0.12.graal</fast.json.version>
@@ -94,14 +94,14 @@
         </dependency>
         <!--引入日志依赖 抽象层 与 实现层-->
         <!--<dependency>-->
-            <!--<groupId>org.slf4j</groupId>-->
-            <!--<artifactId>slf4j-api</artifactId>-->
-            <!--<version>${slf4j-api.version}</version>-->
+        <!--<groupId>org.slf4j</groupId>-->
+        <!--<artifactId>slf4j-api</artifactId>-->
+        <!--<version>${slf4j-api.version}</version>-->
         <!--</dependency>-->
         <!--<dependency>-->
-            <!--<groupId>org.slf4j</groupId>-->
-            <!--<artifactId>slf4j-log4j12</artifactId>-->
-            <!--<version>${slf4j-log4j12.version}</version>-->
+        <!--<groupId>org.slf4j</groupId>-->
+        <!--<artifactId>slf4j-log4j12</artifactId>-->
+        <!--<version>${slf4j-log4j12.version}</version>-->
         <!--</dependency>-->
 
         <dependency>
@@ -129,7 +129,9 @@
                     <packages>com.wanda</packages>
                     <!--                        <cfgfiles>*.yml</cfgfiles>-->
                     <excludes>org.spring</excludes>
-                    <code>F90689D50E4A5AD0ACE8E70805F23A82D41D8CD98F00B204E9800998ECF8427ED41D8CD98F00B204E9800998ECF8427E</code>
+                    <code>
+                        F90689D50E4A5AD0ACE8E70805F23A82D41D8CD98F00B204E9800998ECF8427ED41D8CD98F00B204E9800998ECF8427E
+                    </code>
                 </configuration>
                 <executions>
                     <execution>
