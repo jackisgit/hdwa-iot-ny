@@ -1,11 +1,11 @@
 # 环境配置
 spring:
   profiles:
-    active: maoming_maonan
+    active: suining_shehong
 
 # web访问端口号  约定：8088
 server:
-  port: 8089
+  port: 8088
   tomcat:
     uri-encoding: UTF-8
   max-http-header-size: 80KB
