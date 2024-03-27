@@ -26,11 +26,9 @@ public class TwentyFourPowerController {
 
 
     @PostMapping("/queryTwentyFourPower")
-    private Result<JSONObject> queryTwentyFourPower() {
+    private Result<List<TwentyFourPowerVo>> queryTwentyFourPower() {
         List<TwentyFourPowerVo> twentyFourPower = twentyFourPowerService.getTwentyFourPower();
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("twentyFourPower", twentyFourPower);
-        return Result.data(jsonObject);
+        return Result.data(twentyFourPower);
     }
 
 }
