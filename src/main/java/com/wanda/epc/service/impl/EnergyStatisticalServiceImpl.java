@@ -68,7 +68,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
                 .concat(buildingId).concat("_e1_t2");
         LocalDateTime nowDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         // 当月每日能耗定额
         Map<String, Object> ratedDataParamMap = new HashMap<>();
         ratedDataParamMap.put("projectId", projectId);
