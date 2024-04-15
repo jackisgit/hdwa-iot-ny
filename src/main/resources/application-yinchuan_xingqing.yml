@@ -1,0 +1,96 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL-NEW
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.21.80.101:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.21.80.101:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.21.80.101:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun_new?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
+# 配置能源接口
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
+wd:
+  projectId: Pj6401040090
+
+epc:
+  # 广场id
+  gcId: 6401040090
+  # 能源表id
+  buildingId: 6401040002
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t0
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "6021,6022,6023,6024,6026"
+      "2F": "6014,6016,6017,6019,6020"
+      "3F": "6008,6009,6010,6011,6012"
+      "4F": "6001,6002,6003,6004,6005"
+      "[影城内]": "6006"
+      "[大玩家店内]": "6007"
+      "[3F趣乐王国店铺内]": "6013"
+      "[2F趣乐王国店铺内]": "6015"
+      "[三福店铺内]": "6018"
+      "[骆驼店铺内]": "6025"
+    pointMap:
+      "6001": "4002 4003店铺中间消防栓"
+      "6002": "4056 4057店铺中间消防栓"
+      "6003": "4015 4016店铺中间消防栓"
+      "6004": "4037 4038A店铺中间消防栓"
+      "6005": "4025 4026店铺中间消防栓"
+      "6008": "3001店铺外消防栓"
+      "6009": "3013 3012店铺中间消防栓"
+      "6010": "3017 3018A店铺中间消防栓"
+      "6011": "3022 3023店铺中间消防栓"
+      "6012": "3F-B店铺外消防栓"
+      "6014": "2033B 2035店铺外消防栓"
+      "6016": "2025B-2026店铺中间消防栓"
+      "6017": "2039 2050店铺中间消防栓"
+      "6019": "2012 2013店铺内消防栓"
+      "6020": "2005店铺外消防栓"
+      "6021": "1027 1028店铺中间消防栓"
+      "6022": "1033 1035店铺中间消防栓"
+      "6023": "1050A 1050B店铺中间消防栓"
+      "6024": "1012 1013店铺外消防栓"
+      "6026": "1005 1007店铺外消防栓"
+
