@@ -1,6 +1,6 @@
 # 新能源平台的地址
 energy:
-  ip: http://10.134.128.105/environment-quality-manage
+  ip: http://10.199.87.217/environment-quality-manage
 #  ip: http://localhost:8081
 wd:
   projectId: Pj6104221000
