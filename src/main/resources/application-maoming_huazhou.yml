@@ -36,12 +36,16 @@ db:
     jdbc-url: jdbc:mysql://10.165.160.120:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
     username: pbsage
     password: 123456
-
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun_new?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
 # 配置能源接口
-queryRatedDataUrl: http://10.165.160.92:6666/zkt-monitor/energy/rated/queryRatedData
-queryMonthSumRatedDataUrl: http://10.165.160.92:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://10.165.160.92:6666/zkt-monitor/energy/rated/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://10.165.160.92:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
 
 wd:
   projectId: Pj4409820010
@@ -51,7 +55,9 @@ epc:
   gcId: 4409820010
   # 能源表id
   buildingId: 4409820001
-
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t0
 # 能源温控点位
 temperature:
   control:
