@@ -1,16 +1,18 @@
-# 机电服务器ip（需要改）
-jd:
-  ip: 10.165.176.120
-# 新能源平台的地址(不用改)
+# 新能源平台的地址
 energy:
   ip: http://10.199.87.217/environment-quality-manage
-epc:
-  # 机电id（需要改）
-  gcId: 4409021082
-  # 能源id（需要改）
-  buildingId: PG_956154316
+#  ip: http://localhost:8081
 wd:
-  projectId: Pj${epc.gcId}
+  projectId: Pj4409021082
+
+epc:
+  # 广场id
+  gcId: 4409021082
+  # 能源系统广场id
+  buildingId: PG_956154316
+  # 机电服务器 ip
+  ip: 10.165.176.120
+
 # spring配置
 spring:
   iotdb:
@@ -19,16 +21,16 @@ spring:
     password: root
     fetchSize: 10000
   redis:
-    host: ${jd.ip}
+    host: ${epc.ip}
     port: 16379
     password:
 
-# mqtt配置（机电IP）
+# mqtt配置
 mqtt:
-  hostUrl: tcp://${jd.ip}:1883
+  hostUrl: tcp://${epc.ip}:1883
   username: admin
   password: wanda@1234
-  client-id: IOT-EPC-${wd.projectId}-NYGL
+  client-id: IOT-EPC-${wd.projectId}-NYGL-NEW
   cleanSession: true
   reconnect: true
   keepAlive: 100
@@ -37,14 +39,16 @@ mqtt:
   sendtopic: project/gcId/report
   setdownTopic: cloud/gcid/setdown
 
-
-#  ip: http://localhost:8081
-
 # 配置能源接口
-queryRatedDataUrl: http://${jd.ip}:6666/zkt-monitor/energy/rated/queryRatedData
-queryMonthSumRatedDataUrl: http://${jd.ip}:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://${jd.ip}:6666/zkt-monitor/energy/rated/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://${jd.ip}:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+#queryRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryRatedData
+#queryMonthSumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryMonthSumRatedData
+#queryYearSumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryYearSumRatedData
+#queryDaySumRatedDataUrl: http://${epc.ip}:6666/zkt-monitor/energy/rated/queryDaySumRatedData
+queryRatedDataUrl: http://${epc.ip}:6667/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://${epc.ip}:6667/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://${epc.ip}:6667/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://${epc.ip}:6667/api-ibms-monitor/openApi/queryDaySumRatedDat
+
 # 总表功率
 totalPowerUrl: ${energy.ip}/edge/totalPower
 # 总表当月每日能耗
@@ -61,6 +65,8 @@ floorAndMainStoreTemperatureUrl: ${energy.ip}/edge/floorAndMainStoreTemperature
 pointTemperatureUrl: ${energy.ip}/edge/pointTemperature
 # 楼层或主力店温度走势图
 floorOrMainStoreTemperatureChartUrl: ${energy.ip}/edge/floorOrMainStoreTemperatureChart
+
+
 
 
 
