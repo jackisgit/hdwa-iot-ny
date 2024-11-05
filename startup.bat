@@ -1,3 +1,3 @@
-title IEPC_NYGL
+title hdwa-iot-ny
 chcp 65001
-for %%j in (iot*.jar) do  java -javaagent:%%j -jar -Dfile.encoding=utf-8 -Dspring.profiles.active=qiqihaer  %%j
+java -jar -Dfile.encoding=utf-8 -Dspring.profiles.active=weinan_linwei  hdwa-iot-ny-1.0.0.jar
