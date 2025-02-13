@@ -1,0 +1,97 @@
+# spring配置
+spring:
+  redis:
+    host: 127.0.0.1
+    port: 16379
+    password:
+
+# mqtt配置
+mqtt:
+  hostUrl: tcp://127.0.0.1:1883
+  username: admin
+  password: wanda@1234
+  client-id: IOT-EPC-${wd.projectId}-NYGL-NEW
+  cleanSession: true
+  reconnect: true
+  keepAlive: 100
+  isOpen: true
+  qos: 1
+  sendtopic: project/gcId/report
+  setdownTopic: cloud/gcid/setdown
+
+# 配置数据源信息
+db:
+  original:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.27.32.3:3306/zz_originaldata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true
+    username: pbsage
+    password: 123456
+  energy:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.27.32.3:3306/zz_energydata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  emsv:
+    driver-class-name: com.mysql.jdbc.Driver
+    jdbc-url: jdbc:mysql://10.27.32.3:3306/zz_emsvdata?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false
+    username: pbsage
+    password: 123456
+  temperature:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    jdbc-url: jdbc:mysql://127.0.0.1:3306/huiyun_new?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true&autoReconnect=true
+    username: root
+    password: wanda@1234
+# 配置能源接口
+queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+
+wd:
+  projectId: Pj2023000891
+
+epc:
+  # 广场id
+  gcId: 2023000891
+  # 能源表id
+  buildingId: 1506020001
+# 24h功率检测(t0:半小时一条数据，t1:一小时一条数据)
+power:
+  tableSuffix: e1_t0
+# 能源温控点位
+temperature:
+  control:
+    floorMap:
+      "1F": "7001,7002,7003,7004,7007"
+      "2F": "7008,7009,7011,7012,7013"
+      "3F": "7015,7016,7017,7018,7019"
+      "4F": "7021,7022,7023,7024"
+      "5F": "7025"
+      "[华为门口北侧]": "7005"
+      "[未来妈咪门口北侧]": "7006"
+      "[以纯门口北侧]": "7010"
+      "[宝贝王乐园入口北侧]": "7014"
+      "[宝贝王早教门口北侧墙]": "7020"
+      "[影院内部东侧珠]": "7026"
+    pointMap:
+      "7001": "1002与1003铺中间"
+      "7002": "1025与1026铺中间"
+      "7003": "1007与1008铺中间"
+      "7004": "1011与1012铺中间"
+      "7007": "1050与1051铺中间"
+      "7008": "2032与2033铺中间"
+      "7009": "2027与2028铺中间"
+      "7011": "2023与2025铺中间"
+      "7012": "2020与2018铺中间"
+      "7013": "2038铺西侧隔墙"
+      "7015": "3-1#扶梯东侧"
+      "7016": "3026与3027铺中间"
+      "7017": "3023与3022铺中间"
+      "7018": "3013与3015铺中间"
+      "7019": "3051与3050铺中间"
+      "7021": "4027铺北侧墙"
+      "7022": "4018与4019铺中间"
+      "7023": "4007铺北侧"
+      "7024": "潮廷健身北侧墙"
+      "7025": "5011铺北侧柱"
+
