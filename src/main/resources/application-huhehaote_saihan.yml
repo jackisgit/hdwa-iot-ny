@@ -43,10 +43,10 @@ db:
     password: wanda@1234
 
 # 配置能源接口
-queryRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryRatedData
-queryMonthSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryMonthSumRatedData
-queryYearSumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryYearSumRatedData
-queryDaySumRatedDataUrl: http://10.199.87.120:32050/api-ibms-monitor/openApi/queryDaySumRatedData
+queryRatedDataUrl: http://jd-api.wandacm.cn/api-ibms-monitor/openApi/queryRatedData
+queryMonthSumRatedDataUrl: http://jd-api.wandacm.cn/api-ibms-monitor/openApi/queryMonthSumRatedData
+queryYearSumRatedDataUrl: http://jd-api.wandacm.cn/api-ibms-monitor/openApi/queryYearSumRatedData
+queryDaySumRatedDataUrl: http://jd-api.wandacm.cn/api-ibms-monitor/openApi/queryDaySumRatedData
 
 
 wd:
