@@ -48,26 +48,25 @@ public class SideServiceDevice extends BaseDevice {
         log.info("=====================开始进行能耗采集=====================");
         Set<String> keys = redisUtil.scan(this.projectId + "." + this.gatewayId + ".*");
         if (!CollectionUtils.isEmpty(keys)) {
-            LocalDate nowDate = LocalDate.now();
             for (String key : keys) {
                 DeviceMessage dm = JSON.parseObject(JSON.toJSONString(redisUtil.get(key)), DeviceMessage.class);
                 if (dm == null) {
                     continue;
                 }
                 if (Objects.equals(dm.getOutParamId(), "EMCU_DailyAccE")) {
-                    BigDecimal day = energyStatisticalService.getDay(nowDate);
+                    BigDecimal day = energyStatisticalService.getDay();
                     log.info("=========日能耗：{}", day);
                     dm.setValue(String.valueOf(day));
                     dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
                     sendMessage(dm);
                 } else if (Objects.equals(dm.getOutParamId(), "EMCU_MonthlyAccE")) {
-                    BigDecimal month = energyStatisticalService.getMonth(nowDate.getYear(), nowDate.getMonth().getValue());
+                    BigDecimal month = energyStatisticalService.getMonth();
                     log.info("=========月能耗：{}", month);
                     dm.setValue(String.valueOf(month));
                     dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));
                     sendMessage(dm);
                 } else if (Objects.equals(dm.getOutParamId(), "EMCU_YearlyAccE")) {
-                    BigDecimal year = energyStatisticalService.getYear(nowDate.getYear());
+                    BigDecimal year = energyStatisticalService.getYear();
                     log.info("=========年能耗：{}", year);
                     dm.setValue(String.valueOf(year));
                     dm.setUpdateTime(ConvertUtil.getNowDateTime("yyyyMMddHHmmss"));

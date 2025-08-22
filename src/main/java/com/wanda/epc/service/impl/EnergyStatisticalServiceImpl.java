@@ -6,6 +6,7 @@ import cn.hutool.http.HttpRequest;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.wanda.epc.common.constant.SideConstant;
+import com.wanda.epc.entity.TB_SAMPLE5MIN_EXT;
 import com.wanda.epc.entity.dto.RatedData;
 import com.wanda.epc.entity.vo.EnergyStatisticalVo;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
@@ -24,6 +25,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -65,10 +67,14 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Override
     public EnergyStatisticalVo getEnergyStatistical() {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
-        String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(buildingId).concat("_e1_t2");
         LocalDateTime nowDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime firstDayOfMonth = now.with(TemporalAdjusters.firstDayOfMonth())
+                .withHour(0)
+                .withMinute(0)
+                .withSecond(0)
+                .withNano(0);
         // 当月每日能耗定额
         Map<String, Object> ratedDataParamMap = new HashMap<>();
         ratedDataParamMap.put("projectId", projectId);
@@ -100,28 +106,18 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         log.info("日能耗定额：{}，月能耗定额：{}，年能耗定额：{}", dayQuota, monthQuota, yearQuota);
 
         // 查询当月每日实际能耗
-        List<TwentyFourPowerVo> actualUsageList = energyStatisticalMapper.dayStatistical(tableName);
+        TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968000);
+        List<TwentyFourPowerVo> actualUsageList = energyStatisticalMapper.queryDayDataList(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName(), dtf.format(firstDayOfMonth), dtf.format(now));
+
         // 日实际能耗
-        BigDecimal day = new BigDecimal(0);
+        BigDecimal day = getDay();
         // 月实际能耗
-        BigDecimal month = new BigDecimal(0);
-        if (!CollectionUtils.isEmpty(actualUsageList)) {
-            DateTimeFormatter dtf1 = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            String dateStr = dtf1.format(nowDateTime);
-            for (TwentyFourPowerVo twentyFourPowerVo : actualUsageList) {
-                month = month.add(twentyFourPowerVo.getPowerValue());
-                if (Objects.equals(dateStr, twentyFourPowerVo.getTimeFrom())) {
-                    day = twentyFourPowerVo.getPowerValue();
-                }
-                // 设置每日能耗定额
-                twentyFourPowerVo.setRatedValue(rateMap.get(dtf.format(dtf1.parse(twentyFourPowerVo.getTimeFrom()))));
-            }
-        }
+        BigDecimal month = getMonth();
         // 年实际能耗
-        BigDecimal year = getYear(nowDateTime.getYear());
-        log.info("日实际能耗：{}，月实际能耗：{}，年实际能耗：{}", day, month, year);
+        BigDecimal year = getYear();
         // 去年实际能耗
-        BigDecimal lastYear = getYear(nowDateTime.getYear() - 1);
+        BigDecimal lastYear = new BigDecimal(0);
+        log.info("日实际能耗：{}，月实际能耗：{}，年实际能耗：{}", day, month, year);
 
         // 日能耗使用率
         BigDecimal dayUsage = BigDecimal.ZERO.compareTo(dayQuota) == 0 ? new BigDecimal(0) : day.divide(dayQuota, RoundingMode.UP);
@@ -156,52 +152,39 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     }
 
     @Override
-    public BigDecimal getDay(LocalDate localDate) {
-        int year = localDate.getYear();
-        int month = localDate.getMonth().getValue();
-        String queryTime = String.valueOf(year) + ((month < 10) ? "0" + month : month);
-        String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(buildingId).concat("_e1_t2");
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        LocalDateTime timeFrom = LocalDateTime.of(localDate, LocalTime.of(0, 0));
-        try{
-            return energyStatisticalMapper.getDay(tableName, dtf.format(timeFrom));
-        } catch (Exception e) {
-            log.error("查询日能耗失败, 表名：{}", tableName);
-        }
-        return BigDecimal.ZERO;
-    }
-
-    @Override
-    public BigDecimal getMonth(int year, int month) {
-        String queryTime = String.valueOf(year) + ((month < 10) ? "0" + month : month);
-        String tableName = queryTime.concat("_").concat(SideConstant.ENERGY_DATA_TABLE_NAME).concat("_")
-                .concat(buildingId).concat("_e1_t2");
+    public BigDecimal getDay() {
         try {
-            return energyStatisticalMapper.getMonth(tableName);
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968000);
+            TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
+            return data.getPowerValue();
         } catch (Exception e) {
-            log.error("查询月能耗失败, 表名：{}", tableName);
+            log.error("查询日能耗失败", e);
         }
         return BigDecimal.ZERO;
     }
 
     @Override
-    public BigDecimal getYear(int year) {
-        BigDecimal result = new BigDecimal(0);
-        LocalDate nowDate = LocalDate.now();
-        int nowYear = nowDate.getYear();
-        if (year > nowYear) {
-            return new BigDecimal(0);
+    public BigDecimal getMonth() {
+        try {
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968001);
+            TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
+            return data.getPowerValue();
+        } catch (Exception e) {
+            log.error("查询月能耗失败", e);
         }
-        int monthCount = (year < nowYear) ? 12 : nowDate.getMonth().getValue();
-        for (int month = 1; month <= monthCount; month++) {
-            try{
-                result = result.add(getMonth(year, month));
-            } catch (Exception e) {
-                log.error(e.getMessage(), e);
-            }
+        return BigDecimal.ZERO;
+    }
+
+    @Override
+    public BigDecimal getYear() {
+        try {
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968003);
+            TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
+            return data.getPowerValue();
+        } catch (Exception e) {
+            log.error("查询年能耗失败", e);
         }
-        return result;
+        return BigDecimal.ZERO;
     }
 
 }

@@ -35,6 +35,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>sqljdbc4</artifactId>
+            <version>4.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.wanda.epc</groupId>
             <artifactId>iot_epc_common</artifactId>
             <version>${iot_epc_common.version}</version>

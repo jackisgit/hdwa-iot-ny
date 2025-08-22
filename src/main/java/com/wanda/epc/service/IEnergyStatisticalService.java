@@ -4,7 +4,6 @@ import com.wanda.epc.entity.vo.EnergyStatisticalVo;
 import com.wanda.epc.entity.vo.TwentyFourPowerVo;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
 
@@ -33,26 +32,22 @@ public interface IEnergyStatisticalService {
     /**
      * 日实际能耗
      *
-     * @param localDate
      * @return
      */
-    BigDecimal getDay(LocalDate localDate);
+    BigDecimal getDay();
 
     /**
      * 月实际能耗
      *
-     * @param year
-     * @param month
      * @return
      */
-    BigDecimal getMonth(int year, int month);
+    BigDecimal getMonth();
 
     /**
      * 年实际能耗
      *
-     * @param year
      * @return
      */
-    BigDecimal getYear(int year);
+    BigDecimal getYear();
 
 }
