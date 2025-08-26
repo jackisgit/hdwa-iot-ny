@@ -64,6 +64,15 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Value("${authorization}")
     private String authorization;
 
+    @Value("${energy.statistical.tableNo}")
+    private Integer tableNo;
+    @Value("${energy.statistical.dayRecordNo}")
+    private Integer dayRecordNo;
+    @Value("${energy.statistical.monRecordNo}")
+    private Integer monRecordNo;
+    @Value("${energy.statistical.yearRecordNo}")
+    private Integer yearRecordNo;
+
     @Override
     public EnergyStatisticalVo getEnergyStatistical() {
         String queryTime = DateUtil.format(new Date(), "yyyyMM");
@@ -106,7 +115,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
         log.info("日能耗定额：{}，月能耗定额：{}，年能耗定额：{}", dayQuota, monthQuota, yearQuota);
 
         // 查询当月每日实际能耗
-        TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968000);
+        TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(tableNo, dayRecordNo);
         List<TwentyFourPowerVo> actualUsageList = energyStatisticalMapper.queryDayDataList(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName(), dtf.format(firstDayOfMonth), dtf.format(now));
 
         // 日实际能耗
@@ -154,7 +163,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Override
     public BigDecimal getDay() {
         try {
-            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968000);
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(tableNo, dayRecordNo);
             TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
             return data.getPowerValue();
         } catch (Exception e) {
@@ -166,7 +175,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Override
     public BigDecimal getMonth() {
         try {
-            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968001);
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(tableNo, monRecordNo);
             TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
             return data.getPowerValue();
         } catch (Exception e) {
@@ -178,7 +187,7 @@ class EnergyStatisticalServiceImpl implements IEnergyStatisticalService {
     @Override
     public BigDecimal getYear() {
         try {
-            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(20, 160968003);
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(tableNo, yearRecordNo);
             TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
             return data.getPowerValue();
         } catch (Exception e) {

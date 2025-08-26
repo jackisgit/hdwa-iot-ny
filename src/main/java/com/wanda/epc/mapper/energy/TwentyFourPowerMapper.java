@@ -25,4 +25,6 @@ public interface TwentyFourPowerMapper {
      */
     List<TwentyFourPowerVo> getTwentyFourPower(@Param("dto") TwentyFourPowerVoDto twentyFourPowerVoDto);
 
+
+    List<TwentyFourPowerVo> getTwentyFourPowerNew(@Param("tableName") String tableName, @Param("tableColumn") String tableColumn, @Param("startTime") String startTime, @Param("endTime") String endTime);
 }

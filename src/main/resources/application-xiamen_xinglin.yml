@@ -23,17 +23,17 @@ mqtt:
 db:
   original:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-900D
+    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-9000
     username: duijie
     password: duijie@123!
   energy:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-900D
+    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-9000
     username: duijie
     password: duijie@123!
   emsv:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-900D
+    jdbc-url: jdbc:sqlserver://10.47.112.209:1433;DatabaseName=NTS-9000
     username: duijie
     password: duijie@123!
   temperature:
@@ -94,3 +94,30 @@ temperature:
       "9025": "孩子王店铺内"
       "9026": "万达影城2#厅"
 
+energy:
+  #  能耗统计配置
+  statistical:
+    tableNo: 20
+    #    当日能耗总数
+    dayRecordNo: 160968000
+    #    本月能耗总数
+    monRecordNo: 160968001
+    #    本年能耗总数
+    yearRecordNo: 160968002
+
+  #24小时功率
+  powerTableNo: 18
+  power24h:
+    - 20206023
+    - 20274023
+    - 40410023
+    - 40524023
+    - 40568023
+    - 40626023
+    - 60810023
+    - 60866023
+    - 60956023
+    - 60974023
+    - 81204023
+    - 101406023
+    - 101464023
