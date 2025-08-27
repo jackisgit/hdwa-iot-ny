@@ -16,7 +16,6 @@ import java.util.Map;
  */
 @Configuration
 @ConfigurationProperties(prefix = "temperature.control")
-//@PropertySource(encoding = "UTF-8", value = "classpath:application-${spring.profiles.active}.yml")
 @Data
 public class TemperatureControlProperties {
 

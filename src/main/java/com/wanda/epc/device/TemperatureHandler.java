@@ -41,13 +41,13 @@ public class TemperatureHandler {
     public void processData() throws Exception {
         log.info("=====================开始进行环境温度数据采集=====================");
         // 楼层温度
-        List<TemperatureControlVo> floorData = iTemperatureControlService.getFloorData();
+        List<TemperatureControlVo> floorData = iTemperatureControlService.getFloorDataNew();
         if (!CollectionUtils.isEmpty(floorData)) {
             saveOrUpdateList(floorData, "0");
         }
         log.info("楼层温度同步完成");
         // 温控点位
-        List<TemperatureControlVo> temperatureData = iTemperatureControlService.getTemperatureData();
+        List<TemperatureControlVo> temperatureData = iTemperatureControlService.getTemperatureDataNew();
         if (!CollectionUtils.isEmpty(temperatureData)) {
             saveOrUpdateList(temperatureData, "1");
         }

@@ -2,12 +2,15 @@ package com.wanda.epc.service.impl;
 
 import cn.hutool.core.date.DateUtil;
 import com.wanda.epc.common.TemperatureControlProperties;
+import com.wanda.epc.entity.TB_SAMPLE5MIN_EXT;
 import com.wanda.epc.entity.dto.TemperatureControlDto;
 import com.wanda.epc.entity.original.Temperature;
 import com.wanda.epc.entity.request.HourlyTemperatureRequest;
 import com.wanda.epc.entity.vo.HourlyTemperatureVo;
 import com.wanda.epc.entity.vo.SignDataVo;
 import com.wanda.epc.entity.vo.TemperatureControlVo;
+import com.wanda.epc.entity.vo.TwentyFourPowerVo;
+import com.wanda.epc.mapper.energy.EnergyStatisticalMapper;
 import com.wanda.epc.mapper.original.TemperatureControlMapper;
 import com.wanda.epc.service.ITemperatureControlService;
 import com.wanda.epc.service.ITemperatureService;
@@ -19,6 +22,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -41,6 +46,15 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
 
     @Resource
     private TemperatureControlProperties temperatureControlProperties;
+
+    @Resource
+    private EnergyStatisticalMapper energyStatisticalMapper;
+
+    @Value("${temperature.floorTableNo}")
+    private Integer floorTableNo;
+
+    @Value("${temperature.pointTableNo}")
+    private Integer pointTableNo;
 
     @Value("${epc.buildingId}")
     private String buildingId;
@@ -156,4 +170,74 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         return temperatureControlMapper.getData(controlDto, signList);
     }
 
+
+    /**
+     * 获取楼层数据
+     *
+     * @return
+     */
+    @Override
+    public List<TemperatureControlVo> getFloorDataNew() {
+        List<TemperatureControlVo> resultList = new ArrayList<>();
+
+        for (Map.Entry<String, String> floor : temperatureControlProperties.getFloorMap().entrySet()) {
+            TemperatureControlVo temperatureControlVo = new TemperatureControlVo();
+            temperatureControlVo.setFloorName(floor.getKey());
+            String[] recordNoList = floor.getValue().split(",");
+
+            List<BigDecimal> dataList = new ArrayList<>();
+            for (String recordNo : recordNoList) {
+                TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(floorTableNo, Integer.valueOf(recordNo));
+                TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
+                dataList.add(data.getPowerValue());
+            }
+            BigDecimal data = calculateAverage(dataList);
+            temperatureControlVo.setDataSign(data.doubleValue());
+            resultList.add(temperatureControlVo);
+        }
+        return resultList;
+    }
+
+    /**
+     * 获取温控点位数据
+     *
+     * @return
+     */
+    @Override
+    public List<TemperatureControlVo> getTemperatureDataNew() {
+        List<TemperatureControlVo> result = new ArrayList<>();
+        List<String> list = new ArrayList<>(temperatureControlProperties.getPointMap().keySet());
+
+        for (String recordNo : list) {
+            String localName = temperatureControlProperties.getPointMap().get(recordNo);
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(pointTableNo, Integer.valueOf(recordNo));
+            TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
+            TemperatureControlVo vo = new TemperatureControlVo();
+            vo.setLocation(localName);
+            vo.setDataSign(data.getPowerValue().doubleValue());
+            result.add(vo);
+        }
+        return result;
+    }
+
+    /**
+     * 计算平均值
+     *
+     * @param dataList
+     * @return
+     */
+    public BigDecimal calculateAverage(List<BigDecimal> dataList) {
+        if (dataList == null || dataList.isEmpty()) {
+            throw new IllegalArgumentException("数据列表不能为空");
+        }
+        // 1. 计算总和
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal num : dataList) {
+            sum = sum.add(num);
+        }
+
+        // 2. 计算平均值
+        BigDecimal count = new BigDecimal(dataList.size());
+        return sum.divide(count, 2, RoundingMode.HALF_UP); // 保留2位小数，四舍五入
+    }
 }

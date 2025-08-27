@@ -24,4 +24,10 @@ public interface ITemperatureControlService {
 
     List<HourlyTemperatureVo> getHourlyTemperature(HourlyTemperatureRequest hourlyTemperatureRequest);
 
+
+    List<TemperatureControlVo> getFloorDataNew();
+
+    List<TemperatureControlVo> getTemperatureDataNew();
+
+
 }
