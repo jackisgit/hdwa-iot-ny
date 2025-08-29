@@ -36,4 +36,6 @@ public class TwentyFourPowerVo {
     @ApiModelProperty(value = "能耗定额")
     private BigDecimal ratedValue;
 
+
+
 }

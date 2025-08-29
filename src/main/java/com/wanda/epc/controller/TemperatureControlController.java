@@ -58,7 +58,7 @@ public class TemperatureControlController {
      */
     @PostMapping("/getHourlyTemperature")
     public List<HourlyTemperatureVo> getHourlyTemperature(@RequestBody HourlyTemperatureRequest hourlyTemperatureRequest) {
-        List<HourlyTemperatureVo> hourlyTemperature = temperatureControlService.getHourlyTemperature(hourlyTemperatureRequest);
+        List<HourlyTemperatureVo> hourlyTemperature = temperatureControlService.getHourlyTemperatureNew(hourlyTemperatureRequest);
         return hourlyTemperature;
     }
 }

@@ -29,5 +29,7 @@ public interface ITemperatureControlService {
 
     List<TemperatureControlVo> getTemperatureDataNew();
 
+    List<HourlyTemperatureVo> getHourlyTemperatureNew(HourlyTemperatureRequest hourlyTemperatureRequest);
+
 
 }

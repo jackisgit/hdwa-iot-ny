@@ -74,4 +74,12 @@ public interface EnergyStatisticalMapper {
      */
     TwentyFourPowerVo queryData(@Param("tableName") String tableName, @Param("tableColumn") String tableColumn);
 
+
+    /**
+     * 查询数据
+     *
+     * @return
+     */
+    List<TwentyFourPowerVo> queryHourlyTemperatureList(@Param("tableName") String tableName, @Param("tableColumn") String tableColumn, @Param("startTime") String startTime, @Param("endTime") String endTime);
+
 }

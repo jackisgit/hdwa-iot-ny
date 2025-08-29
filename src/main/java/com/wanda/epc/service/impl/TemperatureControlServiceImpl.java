@@ -24,6 +24,10 @@ import org.springframework.util.CollectionUtils;
 import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -58,6 +62,8 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
 
     @Value("${epc.buildingId}")
     private String buildingId;
+
+    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
 
     @Override
@@ -214,11 +220,33 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
             TwentyFourPowerVo data = energyStatisticalMapper.queryData(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName());
             TemperatureControlVo vo = new TemperatureControlVo();
             vo.setLocation(localName);
-            vo.setDataSign(data.getPowerValue().doubleValue());
+            vo.setDataSign(data.getPowerValue().setScale(1, RoundingMode.HALF_UP).doubleValue());
             result.add(vo);
         }
         return result;
     }
+
+
+    @Override
+    public List<HourlyTemperatureVo> getHourlyTemperatureNew(HourlyTemperatureRequest hourlyTemperatureRequest) {
+        String recordNoString = temperatureControlProperties.getFloorMap().get(hourlyTemperatureRequest.getFloor());
+        if (StringUtils.isBlank(recordNoString)) {
+            return new ArrayList<>();
+        }
+
+        LocalDateTime nowDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.of(0, 0));
+        String[] recordNoList = recordNoString.split(",");
+
+        List<TwentyFourPowerVo> allDataList = new ArrayList<>();
+
+        for (String recordNo : recordNoList) {
+            TB_SAMPLE5MIN_EXT tb_sample5MIN_ext = energyStatisticalMapper.selectTableName(floorTableNo, Integer.valueOf(recordNo));
+            List<TwentyFourPowerVo> dataList = energyStatisticalMapper.queryHourlyTemperatureList(tb_sample5MIN_ext.getSampleTableName(), tb_sample5MIN_ext.getColumnName(), dtf.format(nowDateTime), dtf.format(LocalDateTime.now()));
+            allDataList.addAll(dataList);
+        }
+        return calculateAverageFloor(allDataList);
+    }
+
 
     /**
      * 计算平均值
@@ -239,5 +267,45 @@ public class TemperatureControlServiceImpl implements ITemperatureControlService
         // 2. 计算平均值
         BigDecimal count = new BigDecimal(dataList.size());
         return sum.divide(count, 2, RoundingMode.HALF_UP); // 保留2位小数，四舍五入
+    }
+
+    /**
+     * 计算楼层平均值
+     *
+     * @param dataList
+     * @return
+     */
+    public List<HourlyTemperatureVo> calculateAverageFloor(List<TwentyFourPowerVo> dataList) {
+        Map<LocalDateTime, List<TwentyFourPowerVo>> groupedByTime = dataList.stream()
+                .collect(Collectors.groupingBy(
+                        vo -> LocalDateTime.parse(vo.getTimeFrom().split("\\.")[0], dtf)
+                ));
+
+        // 计算每组的平均值
+        return groupedByTime.entrySet().stream()
+                .map(entry -> {
+                    LocalDateTime time = entry.getKey();
+                    List<BigDecimal> values = entry.getValue().stream()
+                            .map(TwentyFourPowerVo::getPowerValue)
+                            .collect(Collectors.toList());
+
+                    // 计算平均值
+                    BigDecimal sum = values.stream()
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                    BigDecimal average = sum.divide(
+                            new BigDecimal(values.size()),
+                            2,
+                            RoundingMode.HALF_UP
+                    );
+
+                    // 将 LocalDateTime 格式化为 String
+                    String formattedTime = time.format(dtf);
+                    HourlyTemperatureVo vo = new HourlyTemperatureVo();
+                    vo.setTime(formattedTime);
+                    vo.setSignData(average.doubleValue());
+                    return vo;
+                })
+                .sorted(Comparator.comparing(HourlyTemperatureVo::getTime))
+                .collect(Collectors.toList());
     }
 }

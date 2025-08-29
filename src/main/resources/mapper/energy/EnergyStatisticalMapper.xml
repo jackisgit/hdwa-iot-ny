@@ -60,7 +60,7 @@
                  INNER JOIN (SELECT CAST(TIMEID AS DATE) AS day,
                                     MAX(TIMEID)          AS max_time
                              FROM ${tableName}
-                             where TIMEID BETWEEN #{startTime} AND #{endTime}
+                             WHERE TIMEID BETWEEN #{startTime} AND #{endTime}
                              GROUP BY CAST(TIMEID AS DATE)) m ON t.TIMEID = m.max_time
         ORDER BY t.TIMEID asc;
 
@@ -72,6 +72,16 @@
         SELECT top 1 ${tableColumn} as powerValue, TIMEID AS timeFrom
         FROM ${tableName}
         ORDER BY TIMEID desc
+    </select>
+
+
+    <select id="queryHourlyTemperatureList" resultType="com.wanda.epc.entity.vo.TwentyFourPowerVo"
+            parameterType="java.lang.String">
+        SELECT ${tableColumn} as powerValue, TIMEID AS timeFrom
+        FROM ${tableName}
+        WHERE TIMEID BETWEEN #{startTime} AND #{endTime}
+          AND DATEPART(MINUTE, TIMEID) % 10 = 0
+        ORDER BY TIMEID asc
     </select>
 
 
